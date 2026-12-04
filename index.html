@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الألعاب الكبرى | 21 لعبة + لودو</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #050811;
+      --glass: rgba(255, 255, 255, 0.065);
+      --glass-strong: rgba(15, 23, 42, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --primary: #38bdf8;
+      --accent: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --gold: #facc15;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 85% 10%, #1e1b4b 0%, #090e1a 48%, #050811 100%);
+      color: var(--text);
+      padding: 16px;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1460px; margin: 0 auto; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.45);
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 54px; height: 54px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 1.9rem;
+      background: linear-gradient(135deg, rgba(250,204,21,0.24), rgba(56,189,248,0.24));
+      border: 1px solid rgba(250,204,21,0.45);
+    }
+    .brand h1 {
+      margin: 0; font-size: 1.45rem; font-weight: 900;
+      background: linear-gradient(90deg, #facc15, #38bdf8, #a78bfa);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .status-line { font-size: 0.85rem; color: var(--muted); }
+    .btn {
+      border: none; border-radius: 14px; padding: 10px 15px;
+      font-size: 0.92rem; font-weight: 700; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .btn:focus { outline: 3px solid var(--gold); }
+    .btn-ghost { background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
+    .btn-ghost.active-mode { background: rgba(56,189,248,0.25); border-color: var(--primary); color: #e0f2fe; }
+    .btn-green { background: linear-gradient(135deg, #16a34a, #059669); }
+    .btn-amber { background: linear-gradient(135deg, #d97706, #b45309); }
+    .btn-red { background: linear-gradient(135deg, #dc2626, #991b1b); }
+    .hidden { display: none !important; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd;
+    }
+
+    .hub-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.75fr;
+      gap: 16px;
+    }
+    @media (max-width: 1120px) { .hub-layout { grid-template-columns: 1fr; } }
+
+    .section-label {
+      font-size: 1.05rem; font-weight: 800; color: #fde047;
+      margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .game-card {
+      padding: 13px 11px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--border);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .game-card:hover { transform: translateY(-3px); border-color: rgba(250,204,21,0.55); background: rgba(255,255,255,0.08); }
+    .game-card.featured-ludo {
+      border-color: rgba(250,204,21,0.55);
+      background: linear-gradient(135deg, rgba(250,204,21,0.14), rgba(239,68,68,0.12));
+    }
+    .game-icon { font-size: 1.75rem; }
+    .game-title { font-weight: 900; font-size: 0.96rem; margin-top: 4px; }
+    .game-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+    .qr-box {
+      background: #ffffff; color: #0f172a; border-radius: 18px;
+      padding: 14px; display: inline-flex; flex-direction: column; align-items: center; margin: 10px auto;
+    }
+    .room-code-big {
+      font-size: 1.35rem; font-weight: 900; letter-spacing: 2px;
+      color: var(--gold); background: rgba(250,204,21,0.12);
+      border: 1px dashed rgba(250,204,21,0.5);
+      padding: 6px 14px; border-radius: 12px; text-align: center;
+    }
+
+    input, select {
+      width: 100%; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: rgba(15,23,42,0.9);
+      color: #fff; font-size: 0.94rem;
+    }
+
+    .players-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; max-height: 190px; overflow-y: auto; }
+    .player-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 11px; border-radius: 12px;
+      background: rgba(129,140,248,0.14); border: 1px solid rgba(129,140,248,0.35);
+      font-weight: 700; font-size: 0.9rem;
+    }
+
+    .stage-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .stage-box {
+      background: var(--glass-strong); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; min-height: 360px;
+    }
+
+    .c4-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 540px; margin: 0 auto 10px; }
+    .c4-board {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      max-width: 540px; margin: 0 auto; padding: 12px; border-radius: 20px;
+      background: rgba(30, 64, 175, 0.45); border: 2px solid rgba(96, 165, 250, 0.5);
+    }
+    .c4-cell {
+      aspect-ratio: 1; border-radius: 50%;
+      background: #090e1a; border: 2px solid rgba(255,255,255,0.12);
+      display: grid; place-items: center; font-weight: 900;
+    }
+    .c4-cell.p1 { background: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,0.6); }
+    .c4-cell.p2 { background: #facc15; color: #0f172a; box-shadow: 0 0 12px rgba(250,204,21,0.6); }
+
+    .ttt-grid { display: grid; grid-template-columns: repeat(3, 100px); gap: 10px; justify-content: center; margin: 14px auto; }
+    .ttt-cell {
+      width: 100px; height: 100px; border-radius: 18px; font-size: 2.3rem; font-weight: 900;
+      background: rgba(255,255,255,0.07); border: 2px solid var(--border); color: #fff; cursor: pointer;
+    }
+
+    .chess-board {
+      display: grid; grid-template-columns: repeat(8, 56px); justify-content: center;
+      margin: 10px auto; border: 3px solid rgba(250,204,21,0.45); border-radius: 12px; overflow: hidden;
+      max-width: fit-content;
+    }
+    .chess-sq {
+      width: 56px; height: 56px; display: grid; place-items: center;
+      font-size: 1.8rem; cursor: pointer; user-select: none;
+    }
+    .chess-sq.light { background: #e2e8f0; color: #0f172a; }
+    .chess-sq.dark { background: #334155; color: #f8fafc; }
+
+    .ludo-tracks {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px;
+    }
+    @media (max-width: 780px) { .ludo-tracks { grid-template-columns: 1fr; } }
+    .lane-card {
+      padding: 14px; border-radius: 16px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+    }
+    .steps-bar {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px;
+    }
+    .step-pip {
+      height: 28px; border-radius: 7px; background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center;
+      font-size: 0.72rem; font-weight: 800;
+    }
+    .step-pip.active { background: var(--gold); color: #0f172a; border-color: #fff; }
+
+    .wheel-display {
+      font-size: 1.5rem; font-weight: 900; padding: 20px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(250,204,21,0.18), rgba(129,140,248,0.18));
+      border: 2px solid rgba(250,204,21,0.5); text-align: center; margin: 12px 0;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { padding: 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    th { background: rgba(79,70,229,0.28); color: #c7d2fe; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.78); backdrop-filter: blur(8px);
+      display: grid; place-items: center; padding: 16px; z-index: 999;
+    }
+    .modal-card { width: 100%; max-width: 600px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header class="glass">
+    <div class="brand">
+      <div class="brand-icon">🕹️</div>
+      <div>
+        <h1>منصة الألعاب الكبرى — 21 لعبة + لودو</h1>
+        <div class="status-line" id="syncStatus">امسح الـ QR من الموبايل واختر أي لعبة من الشاشة لتبدأ اللعب فوراً</div>
+      </div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <button class="btn btn-ghost active-mode" id="soundBtn" onclick="toggleSound()">🔊 الصوت: يعمل</button>
+      <button class="btn btn-ghost" onclick="syncFromSheet()">🔄 مزامنة الشيت</button>
+      <button class="btn btn-ghost" onclick="openModal('linkModal')">🔗 رابط الشيت</button>
+      <button class="btn btn-ghost" onclick="openLeaderboardModal()">🏆 سجل البطولة</button>
+    </div>
+  </header>
+
+  <section id="hubLobby" class="hub-layout">
+    <div class="glass">
+      <div class="section-label">
+        <span>🎲 المجموعة الأولى (10 ألعاب وتحديات)</span>
+        <span class="badge">اضغط على أي لعبة لفتحها عالشاشة</span>
+      </div>
+      <div class="games-grid" id="group1Grid"></div>
+
+      <div class="section-label" style="margin-top:18px;">
+        <span>⚡ المجموعة الثانية (10 ألعاب وتحديات إضافية)</span>
+        <span class="badge">تحكم كامل من الموبايل</span>
+      </div>
+      <div class="games-grid" id="group2Grid"></div>
+
+      <div class="section-label" style="margin-top:18px;">
+        <span>👑 اللعبة المميزة الإضافية</span>
+        <span class="badge">لعبة لودو (Ludo)</span>
+      </div>
+      <div class="games-grid" id="ludoGrid"></div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="glass" style="text-align:center;">
+        <h2 style="margin:0 0 6px;">📲 امسح الـ QR من الموبايل</h2>
+        <div style="color:var(--muted); font-size:0.84rem;">كل لاعب يمسح الكود ويكتب اسمه ويلعب من موبايله</div>
+        <div class="qr-box" id="qrContainer"></div>
+        <div class="room-code-big" id="roomCodeText">HUB-0000</div>
+        <div style="margin-top:8px; font-size:0.82rem; color:var(--muted);" id="peerStatusText">جاري تهيئة غرفة الاتصال...</div>
+        <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.82rem;" onclick="copyJoinUrl()">📋 نسخ رابط الموبايل</button>
+          <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.82rem;" onclick="openModal('mobileModal')">⚙️ رابط الموبايل</button>
+        </div>
+      </div>
+
+      <div class="glass">
+        <h2 style="margin:0 0 8px;">🧑 اللاعبون (<span id="playersCount">0</span>)</h2>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="playerNameInput" placeholder="إضافة لاعب يدوياً..." onkeydown="if(event.key==='Enter') addPlayer()" />
+          <button class="btn" onclick="addPlayer()">إضافة</button>
+        </div>
+        <div class="players-list" id="playersList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameStage" class="glass hidden">
+    <div class="stage-header">
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="backToHub()">🏠 كل الألعاب</button>
+        <h2 id="activeGameTitle" style="margin:0;">اسم اللعبة</h2>
+        <span class="badge" id="activeTurnBadge">الدور: -</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="resetCurrentGame()">🔄 جولة جديدة</button>
+        <button class="btn btn-green" onclick="saveCurrentGameScoreToSheet()">💾 حفظ النتيجة في الشيت</button>
+      </div>
+    </div>
+
+    <div id="gameStatusBar" style="margin-bottom:12px; font-weight:700; color:#fde047;"></div>
+    <div class="stage-box" id="gameCanvasArea"></div>
+  </section>
+</div>
+
+<div id="linkModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('linkModal')">
+  <div class="glass modal-card">
+    <h3 style="margin:0 0 8px;">🔗 رابط Google Sheet (Web App /exec)</h3>
+    <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/....../exec" />
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-ghost" onclick="closeModal('linkModal')">إغلاق</button>
+      <button class="btn btn-green" onclick="saveScriptUrl()">حفظ ومزامنة</button>
+    </div>
+  </div>
+</div>
+
+<div id="mobileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('mobileModal')">
+  <div class="glass modal-card">
+    <h3 style="margin:0 0 8px;">⚙️ رابط صفحة اللاعب على الموبايل</h3>
+    <input type="text" id="mobileUrlInput" placeholder="https://remonsoter.github.io/quiz-mobile-qr/Player_Hub_Mobile.html" />
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-ghost" onclick="closeModal('mobileModal')">إغلاق</button>
+      <button class="btn btn-green" onclick="saveMobileUrl()">حفظ وتحديث الـ QR</button>
+    </div>
+  </div>
+</div>
+
+<div id="leaderboardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('leaderboardModal')">
+  <div class="glass modal-card" style="max-width:780px;">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">🏆 سجل ترتيب اللاعبين في كل الألعاب</h3>
+      <button class="btn btn-ghost" onclick="closeModal('leaderboardModal')">إغلاق</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اللاعب</th>
+            <th>اللعبة</th>
+            <th>النقاط</th>
+            <th>النتيجة</th>
+          </tr>
+        </thead>
+        <tbody id="hubLeaderboardBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GAMES_GROUP_1 = [
+    { id: 'connect4', icon: '🔴', title: 'كونكت 4', desc: 'أربعة في صف بأعمدة متحركة من الموبايل' },
+    { id: 'chess', icon: '♟️', title: 'شطرنج', desc: 'رقعة شطرنج وتحريك القطع من الموبايل' },
+    { id: 'backgammon', icon: '🎲', title: 'طاولة (الزهر)', desc: 'رمي الزهر وتحريك الأحجار على الشاشة' },
+    { id: 'tictactoe', icon: '❌⭕', title: 'تحدي الشبكة (X-O)', desc: 'مواجهات سريعة وحماسية' },
+    { id: 'trivia', icon: '❓', title: 'سباق الأسئلة بالـ QR', desc: 'أسئلة واختيارات وسرعة إجابة' },
+    { id: 'wheel', icon: '🎡', title: 'عجلة الحظ والتحديات', desc: 'لف العجلة واختيار لاعب أو تحدي عشوائي' },
+    { id: 'whoami', icon: '🕵️', title: 'خمن مين؟', desc: 'تلميحات تدريجية وتخمينات من الموبايل' },
+    { id: 'timeline', icon: '🪜', title: 'ترتيب الأحداث', desc: 'رتب المحطات والأحداث بالترتيب الصحيح' },
+    { id: 'wordscramble', icon: '🔤', title: 'فك الحروف', desc: 'كوّن الكلمة الصحيحة من حروف مبعثرة' },
+    { id: 'tournament', icon: '🏅', title: 'لوحة البطولة', desc: 'ترتيب النقاط والمواجهات المباشرة' }
+  ];
+
+  const GAMES_GROUP_2 = [
+    { id: 'snakes', icon: '🐍', title: 'سلم وثعبان المطور', desc: 'نرد وحركة على المربعات ومفاجآت' },
+    { id: 'truthlie', icon: '✅❌', title: 'صح ولا غلط؟', desc: 'اختبر سرعة قرار اللاعبين من الموبايل' },
+    { id: 'buzzer', icon: '🚨', title: 'أسرع إيد (البازر)', desc: 'أول من يضغط Buzz يحجز الدور فوراً' },
+    { id: 'wordle', icon: '🟩', title: 'الكلمة المخفية', desc: 'خمن الكلمة بالألوان الخضراء والصفراء' },
+    { id: 'auction', icon: '🔨', title: 'المزاد بالنقاط', desc: 'زايد بنقاطك على أصعب التحديات' },
+    { id: 'race', icon: '🏎️', title: 'سباق المسار', desc: 'تقدم بسيارتك نحو خط النهاية' },
+    { id: 'closest', icon: '🎯', title: 'الأقرب للصح', desc: 'خمن الرقم الأقرب للإجابة الصحيحة' },
+    { id: 'teams', icon: '⚔️', title: 'فرق ضد بعض', desc: 'مواجهة حماسية بين فريق أ وفريق ب' },
+    { id: 'mystery', icon: '🎁', title: 'صندوق المفاجآت', desc: 'افتح الصناديق واكتشف النقاط والمفاجآت' },
+    { id: 'memory', icon: '🃏', title: 'اختبار الذاكرة', desc: 'اطلب رقم كارتين لاختبار التركيز' }
+  ];
+
+  const GAME_LUDO = [
+    { id: 'ludo', icon: '👑', title: 'لعبة لودو (Ludo)', desc: 'نرد لودو وتحريك بيادق اللاعبين نحو النهاية' }
+  ];
+
+  const DEFAULT_HUB_EXEC_URL = 'https://script.google.com/macros/s/AKfycby3gdKkuj3BKqb92oJgjGTqVagPcVkBdtNRl3QSA-snGdT5dqkvQYthd66jhtFiVxX2Qw/exec';
+  const DEFAULT_MOBILE_HUB_URL = 'https://remonsoter.github.io/quiz-mobile-qr/Player_Hub_Mobile.html';
+  const roomCode = 'HUB-' + Math.floor(1000 + Math.random() * 9000);
+
+  let audioCtx = null;
+  function playSound(type) {
+    if (!state.soundEnabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      if (type === 'move') {
+        osc.type = 'sine'; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+      } else if (type === 'win') {
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.25);
+      } else {
+        osc.type = 'square'; osc.frequency.setValueAtTime(260, now); osc.frequency.linearRampToValueAtTime(180, now + 0.2);
+      }
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.27);
+    } catch (_) {}
+  }
+
+  const state = {
+    scriptUrl: DEFAULT_HUB_EXEC_URL,
+    mobileHubUrl: localStorage.getItem('hub_mobile_url') || DEFAULT_MOBILE_HUB_URL,
+    soundEnabled: true,
+    players: [],
+    leaderboard: [],
+    activeGame: null,
+    turnIdx: 0,
+    peer: null,
+    connections: {},
+    c4Grid: Array.from({ length: 6 }, () => Array(7).fill(0)),
+    tttGrid: Array(9).fill(''),
+    positions: {},
+    teamScores: { 'فريق أ': 0, 'فريق ب': 0 },
+    buzzedPlayer: null,
+    mysteryBoxes: []
+  };
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    document.getElementById('roomCodeText').textContent = roomCode;
+    localStorage.setItem('hub_script_url', DEFAULT_HUB_EXEC_URL);
+    document.getElementById('scriptUrlInput').value = state.scriptUrl;
+    document.getElementById('mobileUrlInput').value = state.mobileHubUrl;
+
+    renderCards('group1Grid', GAMES_GROUP_1);
+    renderCards('group2Grid', GAMES_GROUP_2);
+    renderCards('ludoGrid', GAME_LUDO, true);
+    renderPlayers();
+    renderQrCode();
+    initPeerHost();
+
+    await syncFromSheet();
+  });
+
+  function toggleSound() {
+    state.soundEnabled = !state.soundEnabled;
+    const btn = document.getElementById('soundBtn');
+    btn.textContent = state.soundEnabled ? '🔊 الصوت: يعمل' : '🔇 الصوت: مكتوم';
+    btn.classList.toggle('active-mode', state.soundEnabled);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+  function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+  function openLeaderboardModal() { renderLeaderboardTable(); openModal('leaderboardModal'); }
+
+  function renderCards(containerId, list, isLudo = false) {
+    const el = document.getElementById(containerId);
+    el.innerHTML = '';
+    list.forEach(g => {
+      const card = document.createElement('div');
+      card.className = 'game-card' + (isLudo ? ' featured-ludo' : '');
+      card.innerHTML = `<div class="game-icon">${g.icon}</div><div class="game-title">${g.title}</div><div class="game-desc">${g.desc}</div>`;
+      card.onclick = () => launchGame(g);
+      el.appendChild(card);
+    });
+  }
+
+  function getJoinUrl() {
+    const base = (state.mobileHubUrl || DEFAULT_MOBILE_HUB_URL).trim();
+    const sep = base.includes('?') ? '&' : '?';
+    const gParam = state.activeGame ? `&game=${encodeURIComponent(state.activeGame.id)}` : '';
+    return `${base}${sep}room=${encodeURIComponent(roomCode)}${gParam}`;
+  }
+
+  function copyJoinUrl() {
+    const u = getJoinUrl();
+    navigator.clipboard?.writeText(u);
+    alert('تم نسخ رابط دخول اللاعبين:\n' + u);
+  }
+
+  function saveMobileUrl() {
+    state.mobileHubUrl = document.getElementById('mobileUrlInput').value.trim() || DEFAULT_MOBILE_HUB_URL;
+    localStorage.setItem('hub_mobile_url', state.mobileHubUrl);
+    closeModal('mobileModal');
+    renderQrCode();
+  }
+
+  function renderQrCode() {
+    const url = getJoinUrl();
+    const container = document.getElementById('qrContainer');
+    container.innerHTML = '';
+    const box = document.createElement('div');
+    container.appendChild(box);
+    try {
+      new QRCode(box, { text: url, width: 166, height: 166, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    } catch (_) {
+      const img = document.createElement('img');
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=' + encodeURIComponent(url);
+      img.width = 166; img.height = 166;
+      container.appendChild(img);
+    }
+    const cap = document.createElement('div');
+    cap.style.cssText = 'font-size:0.72rem; color:#334155; max-width:185px; word-break:break-all; margin-top:6px;';
+    cap.textContent = url;
+    container.appendChild(cap);
+  }
+
+  function initPeerHost() {
+    if (typeof Peer === 'undefined') return;
+    try {
+      const hostId = 'TVHUB-' + roomCode.replace(/[^A-Z0-9]/gi, '');
+      state.peer = new Peer(hostId);
+      state.peer.on('open', () => {
+        document.getElementById('peerStatusText').textContent = '🟢 الغرفة مفتوحة لاستقبال اللاعبين بالـ QR';
+      });
+      state.peer.on('connection', (conn) => {
+        conn.on('data', (msg) => handleMobileAction(conn, msg));
+      });
+    } catch (_) {}
+  }
+
+  function ensureDefaultPlayers() {
+    if (state.players.length === 0) {
+      state.players.push({ name: 'لاعب 1', score: 0 });
+      state.players.push({ name: 'لاعب 2', score: 0 });
+      renderPlayers();
+    }
+  }
+
+  function addPlayer() {
+    const inp = document.getElementById('playerNameInput');
+    const name = inp.value.trim();
+    if (!name) return;
+    if (!state.players.some(p => p.name === name)) {
+      state.players.push({ name, score: 0 });
+      playSound('move');
+      renderPlayers();
+      initPositions();
+      if (state.activeGame) renderActiveGameStage();
+    }
+    inp.value = '';
+  }
+
+  function renderPlayers() {
+    const list = document.getElementById('playersList');
+    document.getElementById('playersCount').textContent = state.players.length;
+    list.innerHTML = '';
+    if (!state.players.length) {
+      list.innerHTML = '<div style="color:var(--muted); font-size:0.86rem;">لا يوجد لاعبون بعد — امسح الـ QR أو أضف لاعباً.</div>';
+      return;
+    }
+    state.players.forEach((p) => {
+      const row = document.createElement('div');
+      row.className = 'player-row';
+      row.innerHTML = `<span>🧑 ${p.name}</span><span style="color:var(--gold);">${p.score} ن</span>`;
+      list.appendChild(row);
+    });
+  }
+
+  function handleMobileAction(conn, msg) {
+    if (!msg || !msg.type) return;
+    if (msg.type === 'join') {
+      const name = String(msg.playerName || '').trim();
+      if (!name) return;
+      if (!state.players.some(p => p.name === name)) {
+        state.players.push({ name, score: 0 });
+        playSound('move');
+        renderPlayers();
+        initPositions();
+      }
+      state.connections[name] = conn;
+      conn.send({ type: 'joined', ok: true, playerName: name, game: state.activeGame ? state.activeGame.title : 'المنصة الرئيسية' });
+      if (state.activeGame) renderActiveGameStage();
+    } else if (msg.type === 'gameInput') {
+      processGameCommand(msg.playerName, msg.command);
+    }
+  }
+
+  function launchGame(game) {
+    state.activeGame = game;
+    ensureDefaultPlayers();
+    resetCurrentGame();
+    document.getElementById('hubLobby').classList.add('hidden');
+    document.getElementById('gameStage').classList.remove('hidden');
+    document.getElementById('activeGameTitle').textContent = `${game.icon} ${game.title}`;
+    broadcastGameStateToMobiles();
+  }
+
+  function backToHub() {
+    state.activeGame = null;
+    document.getElementById('gameStage').classList.add('hidden');
+    document.getElementById('hubLobby').classList.remove('hidden');
+    broadcastGameStateToMobiles();
+  }
+
+  function broadcastGameStateToMobiles() {
+    Object.values(state.connections).forEach(conn => {
+      try {
+        conn.send({
+          type: 'gameChanged',
+          gameId: state.activeGame ? state.activeGame.id : 'hub',
+          gameTitle: state.activeGame ? state.activeGame.title : 'المنصة الرئيسية'
+        });
+      } catch (_) {}
+    });
+  }
+
+  function initPositions() {
+    state.players.forEach(p => {
+      if (typeof state.positions[p.name] !== 'number') state.positions[p.name] = 0;
+    });
+  }
+
+  function resetCurrentGame() {
+    state.turnIdx = 0;
+    state.c4Grid = Array.from({ length: 6 }, () => Array(7).fill(0));
+    state.tttGrid = Array(9).fill('');
+    state.buzzedPlayer = null;
+    state.teamScores = { 'فريق أ': 0, 'فريق ب': 0 };
+    state.mysteryBoxes = ['+25 نقطة', 'تبديل النقاط', '+15 نقطة', 'خطوة إضافية', '+30 نقطة', 'تحدي سريع'];
+    initPositions();
+    state.players.forEach(p => state.positions[p.name] = 0);
+    renderActiveGameStage();
+  }
+
+  function currentPlayer() {
+    if (!state.players.length) return { name: 'لاعب 1', score: 0 };
+    return state.players[state.turnIdx % state.players.length];
+  }
+
+  function advanceTurn() {
+    if (state.players.length > 0) state.turnIdx = (state.turnIdx + 1) % state.players.length;
+  }
+
+  function processGameCommand(playerName, cmd) {
+    if (!state.activeGame) return;
+    const gid = state.activeGame.id;
+
+    if (gid === 'connect4' && typeof cmd.col === 'number') {
+      dropConnect4(cmd.col, playerName);
+    } else if (gid === 'tictactoe' && typeof cmd.cell === 'number') {
+      playTicTacToe(cmd.cell, playerName);
+    } else if (gid === 'buzzer') {
+      if (!state.buzzedPlayer) {
+        state.buzzedPlayer = playerName || currentPlayer().name;
+        playSound('win');
+        awardPoints(state.buzzedPlayer, 15);
+        document.getElementById('gameStatusBar').textContent = `🚨 ضغط البازر أولاً: ${state.buzzedPlayer} (+15 نقطة)`;
+        renderActiveGameStage();
+      }
+    } else if (gid === 'ludo' || gid === 'snakes' || gid === 'race' || gid === 'backgammon') {
+      rollAndMove(playerName || currentPlayer().name, gid);
+    } else if (gid === 'wheel') {
+      spinWheel(playerName || currentPlayer().name);
+    } else if (gid === 'mystery' && typeof cmd.boxIdx === 'number') {
+      openMysteryBox(playerName || currentPlayer().name, cmd.boxIdx);
+    } else if (gid === 'teams' && cmd.team) {
+      state.teamScores[cmd.team] = (state.teamScores[cmd.team] || 0) + 10;
+      playSound('move');
+      renderActiveGameStage();
+    } else {
+      awardPoints(playerName || currentPlayer().name, 10);
+      playSound('move');
+      advanceTurn();
+      renderActiveGameStage();
+    }
+  }
+
+  function awardPoints(name, pts) {
+    const p = state.players.find(x => x.name === name);
+    if (p) p.score += pts;
+    renderPlayers();
+  }
+
+  function dropConnect4(col, actor) {
+    if (col < 0 || col > 6) return;
+    const mark = (state.turnIdx % 2 === 0) ? 1 : 2;
+    for (let r = 5; r >= 0; r--) {
+      if (state.c4Grid[r][col] === 0) {
+        state.c4Grid[r][col] = mark;
+        playSound('move');
+        awardPoints(actor || currentPlayer().name, 5);
+        advanceTurn();
+        renderActiveGameStage();
+        return;
+      }
+    }
+  }
+
+  function playTicTacToe(idx, actor) {
+    if (state.tttGrid[idx]) return;
+    state.tttGrid[idx] = (state.turnIdx % 2 === 0) ? 'X' : 'O';
+    playSound('move');
+    awardPoints(actor || currentPlayer().name, 5);
+    advanceTurn();
+    renderActiveGameStage();
+  }
+
+  function rollAndMove(actor, gid) {
+    const dice = Math.floor(1 + Math.random() * 6);
+    state.positions[actor] = ((state.positions[actor] || 0) + dice) % 12;
+    playSound(state.positions[actor] === 0 ? 'win' : 'move');
+    awardPoints(actor, dice * 2);
+    document.getElementById('gameStatusBar').textContent = `🎲 ${actor} رمى (${dice}) وتقدم على المسار`;
+    advanceTurn();
+    renderActiveGameStage();
+  }
+
+  function spinWheel(actor) {
+    const prizes = ['+20 نقطة 🎁', 'تحدي سريع ⚡', '+35 نقطة 🏆', 'تبادل أدوار 🔄', '+15 نقطة ⭐'];
+    const pick = prizes[Math.floor(Math.random() * prizes.length)];
+    playSound('win');
+    awardPoints(actor, 20);
+    document.getElementById('gameStatusBar').textContent = `🎡 ${actor} لف العجلة وخرج له: ${pick}`;
+    renderActiveGameStage(pick);
+  }
+
+  function openMysteryBox(actor, idx) {
+    const reward = state.mysteryBoxes[idx % state.mysteryBoxes.length] || '+20 نقطة';
+    state.mysteryBoxes[idx % state.mysteryBoxes.length] = 'مفتوح ✓';
+    playSound('win');
+    awardPoints(actor, 20);
+    document.getElementById('gameStatusBar').textContent = `🎁 ${actor} فتح الصندوق (${idx + 1}) وحصل على: ${reward}`;
+    renderActiveGameStage();
+  }
+
+  function renderActiveGameStage(extraText = '') {
+    const gid = state.activeGame.id;
+    const area = document.getElementById('gameCanvasArea');
+    const cur = currentPlayer();
+    document.getElementById('activeTurnBadge').textContent = `الدور الحالي: ${cur.name}`;
+
+    if (gid === 'connect4') {
+      let colsHtml = '<div class="c4-cols">';
+      for (let c = 0; c < 7; c++) {
+        colsHtml += `<button class="btn" style="padding:6px;" onclick="dropConnect4(${c}, currentPlayer().name)">⬇ ${c + 1}</button>`;
+      }
+      colsHtml += '</div><div class="c4-board">';
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 7; c++) {
+          const v = state.c4Grid[r][c];
+          colsHtml += `<div class="c4-cell ${v === 1 ? 'p1' : v === 2 ? 'p2' : ''}">${v === 1 ? 'أ' : v === 2 ? 'ب' : ''}</div>`;
+        }
+      }
+      colsHtml += '</div>';
+      area.innerHTML = colsHtml;
+    } else if (gid === 'tictactoe') {
+      let html = '<div class="ttt-grid">';
+      state.tttGrid.forEach((v, i) => {
+        html += `<button class="ttt-cell" onclick="playTicTacToe(${i}, currentPlayer().name)">${v}</button>`;
+      });
+      html += '</div>';
+      area.innerHTML = html;
+    } else if (gid === 'chess') {
+      const pieces = ['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟'];
+      let html = '<div class="chess-board">';
+      for (let i = 0; i < 64; i++) {
+        const row = Math.floor(i / 8);
+        const col = i % 8;
+        const isLight = (row + col) % 2 === 0;
+        const icon = row < 2 ? pieces[i] : (row >= 6 ? '♙' : '');
+        html += `<div class="chess-sq ${isLight ? 'light' : 'dark'}" onclick="playSound('move'); awardPoints(currentPlayer().name, 5); advanceTurn(); renderActiveGameStage();">${icon}</div>`;
+      }
+      html += '</div>';
+      area.innerHTML = html;
+    } else if (gid === 'wheel') {
+      area.innerHTML = `
+        <div class="wheel-display">${extraText || '🎡 اضغط "لف العجلة" لبدء التحدي'}</div>
+        <div style="text-align:center;"><button class="btn btn-green" onclick="spinWheel(currentPlayer().name)">🎡 لف العجلة الآن</button></div>
+      `;
+    } else if (gid === 'teams') {
+      area.innerHTML = `
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:center;">
+          <div class="lane-card"><h3>🛡️ فريق أ</h3><div style="font-size:2rem; color:var(--gold);">${state.teamScores['فريق أ']}</div><button class="btn btn-green" onclick="processGameCommand(currentPlayer().name, {team:'فريق أ'})">+10 فريق أ</button></div>
+          <div class="lane-card"><h3>⚡ فريق ب</h3><div style="font-size:2rem; color:var(--primary);">${state.teamScores['فريق ب']}</div><button class="btn" onclick="processGameCommand(currentPlayer().name, {team:'فريق ب'})">+10 فريق ب</button></div>
+        </div>
+      `;
+    } else if (gid === 'mystery') {
+      let boxesHtml = '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">';
+      state.mysteryBoxes.forEach((val, idx) => {
+        boxesHtml += `<button class="btn btn-amber" style="padding:20px;" onclick="openMysteryBox(currentPlayer().name, ${idx})">🎁 صندوق ${idx + 1}<br><small>${val}</small></button>`;
+      });
+      boxesHtml += '</div>';
+      area.innerHTML = boxesHtml;
+    } else {
+      let lanesHtml = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="processGameCommand(currentPlayer().name, {action:'play'})">🎲 تحرك / نفّذ الدور الآن</button>
+      </div><div class="ludo-tracks">`;
+      state.players.forEach(p => {
+        const pos = state.positions[p.name] || 0;
+        let pips = '';
+        for (let s = 0; s < 12; s++) {
+          pips += `<div class="step-pip ${s === pos ? 'active' : ''}">${s + 1}</div>`;
+        }
+        lanesHtml += `<div class="lane-card"><strong>🧑 ${p.name} — النقاط: ${p.score}</strong><div class="steps-bar">${pips}</div></div>`;
+      });
+      lanesHtml += '</div>';
+      area.innerHTML = lanesHtml;
+    }
+  }
+
+  function saveScriptUrl() {
+    state.scriptUrl = document.getElementById('scriptUrlInput').value.trim() || DEFAULT_HUB_EXEC_URL;
+    localStorage.setItem('hub_script_url', state.scriptUrl);
+    closeModal('linkModal');
+    syncFromSheet();
+  }
+
+  async function syncFromSheet() {
+    const st = document.getElementById('syncStatus');
+    const url = state.scriptUrl || DEFAULT_HUB_EXEC_URL;
+    st.textContent = '⏳ جاري المزامنة مع Google Sheet...';
+    try {
+      const sep = url.includes('?') ? '&' : '?';
+      const res = await fetch(`${url}${sep}action=getHubLeaderboard&_t=${Date.now()}`);
+      const data = await res.json();
+      if (data && data.status === 'success' && Array.isArray(data.leaderboard)) {
+        state.leaderboard = data.leaderboard;
+      }
+      st.textContent = '✅ متصل بـ Google Sheet • جاهز لحفظ النتائج';
+    } catch (_) {
+      st.textContent = '⚠️ وضع العمل المحلي نشط (يمكن الحفظ في الشيت فور توفر الاتصال)';
+    }
+  }
+
+  async function saveCurrentGameScoreToSheet() {
+    const gTitle = state.activeGame ? state.activeGame.title : 'منصة الألعاب';
+    const records = state.players.map(p => ({
+      playerName: p.name,
+      gameName: gTitle,
+      score: p.score,
+      status: 'مسجل 🏆'
+    }));
+    records.forEach(r => state.leaderboard.unshift(r));
+    playSound('win');
+
+    const url = state.scriptUrl || DEFAULT_HUB_EXEC_URL;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'saveHubScores', records })
+      });
+      alert('✅ تم إرسال وحفظ نتائج اللعبة في Google Sheet بنجاح!');
+    } catch (_) {
+      alert('⚠️ تم الحفظ محلياً.');
+    }
+  }
+
+  function renderLeaderboardTable() {
+    const body = document.getElementById('hubLeaderboardBody');
+    body.innerHTML = '';
+    if (!state.leaderboard.length) {
+      body.innerHTML = '<tr><td colspan="5">لا توجد نتائج مسجلة بعد.</td></tr>';
+      return;
+    }
+    state.leaderboard.forEach((r, i) => {
+      body.innerHTML += `<tr><td>#${i + 1}</td><td><strong>${r.playerName}</strong></td><td>${r.gameName}</td><td><strong style="color:var(--gold);">${r.score}</strong></td><td>${r.status || '✓'}</td></tr>`;
+    });
+  }
+</script>
+</body>
+</html>
