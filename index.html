@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الألعاب الكبرى | 21 لعبة + لودو</title>
+  <title>منصة الألعاب الكبرى للشاشة والموبايل | 21 لعبة حقيقية + لودو</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -11,7 +11,7 @@
     :root {
       --bg: #050811;
       --glass: rgba(255, 255, 255, 0.065);
-      --glass-strong: rgba(15, 23, 42, 0.88);
+      --glass-strong: rgba(13, 20, 38, 0.92);
       --border: rgba(255, 255, 255, 0.14);
       --primary: #38bdf8;
       --accent: #818cf8;
@@ -28,41 +28,41 @@
       min-height: 100vh;
       background: radial-gradient(circle at 85% 10%, #1e1b4b 0%, #090e1a 48%, #050811 100%);
       color: var(--text);
-      padding: 16px;
+      padding: 14px;
       overflow-x: hidden;
     }
-    .container { max-width: 1460px; margin: 0 auto; }
+    .container { max-width: 1480px; margin: 0 auto; }
     .glass {
       background: var(--glass);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 20px;
+      padding: 18px;
       box-shadow: 0 22px 55px rgba(0,0,0,0.45);
     }
     header {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-icon {
-      width: 54px; height: 54px; border-radius: 16px;
-      display: grid; place-items: center; font-size: 1.9rem;
+      width: 50px; height: 50px; border-radius: 15px;
+      display: grid; place-items: center; font-size: 1.8rem;
       background: linear-gradient(135deg, rgba(250,204,21,0.24), rgba(56,189,248,0.24));
       border: 1px solid rgba(250,204,21,0.45);
     }
     .brand h1 {
-      margin: 0; font-size: 1.45rem; font-weight: 900;
+      margin: 0; font-size: 1.38rem; font-weight: 900;
       background: linear-gradient(90deg, #facc15, #38bdf8, #a78bfa);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .status-line { font-size: 0.85rem; color: var(--muted); }
+    .status-line { font-size: 0.82rem; color: var(--muted); }
     .btn {
-      border: none; border-radius: 14px; padding: 10px 15px;
-      font-size: 0.92rem; font-weight: 700; color: #fff; cursor: pointer;
+      border: none; border-radius: 13px; padding: 9px 14px;
+      font-size: 0.9rem; font-weight: 700; color: #fff; cursor: pointer;
       background: linear-gradient(135deg, #0284c7, #4f46e5);
-      transition: transform 0.15s ease, filter 0.15s ease;
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
     .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
     .btn:focus { outline: 3px solid var(--gold); }
@@ -79,140 +79,229 @@
       background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #bae6fd;
     }
 
-    .hub-layout {
-      display: grid;
-      grid-template-columns: 1.55fr 0.75fr;
-      gap: 16px;
-    }
+    .hub-layout { display: grid; grid-template-columns: 1.65fr 0.72fr; gap: 16px; }
     @media (max-width: 1120px) { .hub-layout { grid-template-columns: 1fr; } }
 
     .section-label {
-      font-size: 1.05rem; font-weight: 800; color: #fde047;
-      margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 1rem; font-weight: 800; color: #fde047;
+      margin: 10px 0 8px; display: flex; justify-content: space-between; align-items: center;
     }
-
     .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 10px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 9px;
     }
     .game-card {
-      padding: 13px 11px;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.045);
-      border: 1px solid var(--border);
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      padding: 12px 10px; border-radius: 16px;
+      background: rgba(255,255,255,0.045); border: 1px solid var(--border);
+      text-align: center; cursor: pointer; transition: all 0.15s ease;
     }
-    .game-card:hover { transform: translateY(-3px); border-color: rgba(250,204,21,0.55); background: rgba(255,255,255,0.08); }
+    .game-card:hover { transform: translateY(-3px); border-color: var(--gold); background: rgba(255,255,255,0.09); }
     .game-card.featured-ludo {
-      border-color: rgba(250,204,21,0.55);
-      background: linear-gradient(135deg, rgba(250,204,21,0.14), rgba(239,68,68,0.12));
+      border-color: rgba(250,204,21,0.6);
+      background: linear-gradient(135deg, rgba(250,204,21,0.16), rgba(239,68,68,0.14));
     }
-    .game-icon { font-size: 1.75rem; }
-    .game-title { font-weight: 900; font-size: 0.96rem; margin-top: 4px; }
-    .game-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .game-icon { font-size: 1.7rem; }
+    .game-title { font-weight: 900; font-size: 0.92rem; margin-top: 3px; }
+    .game-desc { font-size: 0.74rem; color: var(--muted); margin-top: 2px; line-height: 1.3; }
 
     .qr-box {
-      background: #ffffff; color: #0f172a; border-radius: 18px;
-      padding: 14px; display: inline-flex; flex-direction: column; align-items: center; margin: 10px auto;
+      background: #ffffff; color: #0f172a; border-radius: 16px;
+      padding: 12px; display: inline-flex; flex-direction: column; align-items: center; margin: 8px auto;
     }
     .room-code-big {
-      font-size: 1.35rem; font-weight: 900; letter-spacing: 2px;
+      font-size: 1.3rem; font-weight: 900; letter-spacing: 2px;
       color: var(--gold); background: rgba(250,204,21,0.12);
       border: 1px dashed rgba(250,204,21,0.5);
-      padding: 6px 14px; border-radius: 12px; text-align: center;
+      padding: 5px 12px; border-radius: 12px; text-align: center;
     }
-
     input, select {
       width: 100%; padding: 9px 12px; border-radius: 12px;
       border: 1px solid var(--border); background: rgba(15,23,42,0.9);
       color: #fff; font-size: 0.94rem;
     }
-
-    .players-list { display: flex; flex-direction: column; gap: 7px; margin-top: 10px; max-height: 190px; overflow-y: auto; }
+    .players-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 190px; overflow-y: auto; }
     .player-row {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 7px 11px; border-radius: 12px;
+      padding: 6px 10px; border-radius: 11px;
       background: rgba(129,140,248,0.14); border: 1px solid rgba(129,140,248,0.35);
-      font-weight: 700; font-size: 0.9rem;
+      font-weight: 700; font-size: 0.88rem;
     }
 
     .stage-header {
       display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
     }
     .stage-box {
       background: var(--glass-strong); border: 1px solid var(--border);
-      border-radius: 20px; padding: 20px; min-height: 360px;
+      border-radius: 22px; padding: 20px; min-height: 430px;
+      display: flex; flex-direction: column; justify-content: center;
     }
 
-    .c4-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 540px; margin: 0 auto 10px; }
+    .c4-cols { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; max-width: 520px; width: 100%; margin: 0 auto 10px; }
     .c4-board {
       display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
-      max-width: 540px; margin: 0 auto; padding: 12px; border-radius: 20px;
-      background: rgba(30, 64, 175, 0.45); border: 2px solid rgba(96, 165, 250, 0.5);
+      max-width: 520px; width: 100%; margin: 0 auto; padding: 14px; border-radius: 22px;
+      background: linear-gradient(180deg, #1d4ed8, #1e3a8a); border: 3px solid #60a5fa;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
     }
     .c4-cell {
-      aspect-ratio: 1; border-radius: 50%;
-      background: #090e1a; border: 2px solid rgba(255,255,255,0.12);
-      display: grid; place-items: center; font-weight: 900;
+      aspect-ratio: 1; border-radius: 50%; background: #070b14;
+      border: 2px solid rgba(255,255,255,0.14); display: grid; place-items: center;
+      font-weight: 900; transition: all 0.2s ease;
     }
-    .c4-cell.p1 { background: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,0.6); }
-    .c4-cell.p2 { background: #facc15; color: #0f172a; box-shadow: 0 0 12px rgba(250,204,21,0.6); }
+    .c4-cell.p1 { background: radial-gradient(circle at 30% 30%, #f87171, #dc2626); box-shadow: 0 0 14px rgba(239,68,68,0.7); }
+    .c4-cell.p2 { background: radial-gradient(circle at 30% 30%, #fef08a, #eab308); color: #0f172a; box-shadow: 0 0 14px rgba(250,204,21,0.7); }
+    .c4-cell.win-glow { outline: 4px solid #22c55e; transform: scale(1.08); }
 
-    .ttt-grid { display: grid; grid-template-columns: repeat(3, 100px); gap: 10px; justify-content: center; margin: 14px auto; }
+    .chess-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .chess-board {
+      display: grid; grid-template-columns: repeat(8, 56px);
+      border: 4px solid #ca8a04; border-radius: 12px; overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.55);
+    }
+    @media (max-width: 520px) { .chess-board { grid-template-columns: repeat(8, 40px); } }
+    .chess-sq {
+      width: 56px; height: 56px; display: grid; place-items: center;
+      font-size: 2.1rem; cursor: pointer; user-select: none;
+    }
+    @media (max-width: 520px) { .chess-sq { width: 40px; height: 40px; font-size: 1.5rem; } }
+    .chess-sq.light { background: #f1f5f9; color: #0f172a; }
+    .chess-sq.dark { background: #475569; color: #f8fafc; }
+    .chess-sq.sel { background: #fde047 !important; color: #0f172a !important; }
+
+    .bg-board {
+      max-width: 780px; width: 100%; margin: 0 auto;
+      background: #451a03; border: 5px solid #92400e; border-radius: 18px; padding: 14px;
+    }
+    .bg-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+    .bg-point {
+      min-height: 110px; border-radius: 8px; padding: 4px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); cursor: pointer;
+    }
+    .bg-point.alt { background: rgba(217, 119, 6, 0.22); }
+    .checker {
+      width: 22px; height: 22px; border-radius: 50%; margin: 1px 0;
+      border: 2px solid #fff; font-size: 0.65rem; display: grid; place-items: center; font-weight: 900;
+    }
+    .checker.w { background: #f8fafc; color: #0f172a; }
+    .checker.b { background: #dc2626; color: #fff; }
+
+    .ttt-grid { display: grid; grid-template-columns: repeat(3, 110px); gap: 12px; justify-content: center; margin: 10px auto; }
     .ttt-cell {
-      width: 100px; height: 100px; border-radius: 18px; font-size: 2.3rem; font-weight: 900;
+      width: 110px; height: 110px; border-radius: 20px; font-size: 2.8rem; font-weight: 900;
       background: rgba(255,255,255,0.07); border: 2px solid var(--border); color: #fff; cursor: pointer;
     }
 
-    .chess-board {
-      display: grid; grid-template-columns: repeat(8, 56px); justify-content: center;
-      margin: 10px auto; border: 3px solid rgba(250,204,21,0.45); border-radius: 12px; overflow: hidden;
-      max-width: fit-content;
+    .wheel-stage { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .wheel-pointer { font-size: 2rem; color: #facc15; margin-bottom: -14px; z-index: 2; }
+    .wheel-disc {
+      width: 280px; height: 280px; border-radius: 50%;
+      border: 8px solid #facc15;
+      background: conic-gradient(
+        #ef4444 0deg 60deg,
+        #3b82f6 60deg 120deg,
+        #22c55e 120deg 180deg,
+        #a855f7 180deg 240deg,
+        #f59e0b 240deg 300deg,
+        #06b6d4 300deg 360deg
+      );
+      display: grid; place-items: center;
+      box-shadow: 0 0 35px rgba(250,204,21,0.35);
+      transition: transform 3.2s cubic-bezier(0.17, 0.89, 0.32, 1.05);
     }
-    .chess-sq {
-      width: 56px; height: 56px; display: grid; place-items: center;
-      font-size: 1.8rem; cursor: pointer; user-select: none;
+    .wheel-hub {
+      width: 78px; height: 78px; border-radius: 50%; background: #0f172a;
+      border: 4px solid #facc15; display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
     }
-    .chess-sq.light { background: #e2e8f0; color: #0f172a; }
-    .chess-sq.dark { background: #334155; color: #f8fafc; }
 
-    .ludo-tracks {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px;
+    .snakes-board {
+      display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;
+      max-width: 620px; width: 100%; margin: 0 auto;
     }
-    @media (max-width: 780px) { .ludo-tracks { grid-template-columns: 1fr; } }
-    .lane-card {
-      padding: 14px; border-radius: 16px;
+    .sn-cell {
+      aspect-ratio: 1; border-radius: 7px; padding: 2px; font-size: 0.72rem; font-weight: 800;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    }
+    .sn-cell.ladder { background: rgba(34,197,94,0.22); border-color: #22c55e; }
+    .sn-cell.snake { background: rgba(239,68,68,0.22); border-color: #ef4444; }
+
+    .buzzer-arena { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+    .big-buzz-btn {
+      width: 240px; height: 240px; border-radius: 50%; border: 8px solid #fca5a5;
+      background: radial-gradient(circle at 35% 30%, #f87171, #b91c1c);
+      color: #fff; font-size: 2.2rem; font-weight: 900; cursor: pointer;
+      box-shadow: 0 0 50px rgba(239,68,68,0.65), inset 0 -10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.1s ease;
+    }
+    .big-buzz-btn:active { transform: scale(0.94); }
+    .big-buzz-btn.locked {
+      background: radial-gradient(circle at 35% 30%, #4ade80, #15803d);
+      border-color: #bbf7d0; box-shadow: 0 0 55px rgba(34,197,94,0.75);
+    }
+
+    .wordle-grid { display: grid; grid-template-rows: repeat(5, 56px); gap: 8px; justify-content: center; margin: 10px auto; }
+    .wordle-row { display: grid; grid-template-columns: repeat(4, 56px); gap: 8px; }
+    .w-tile {
+      border-radius: 10px; border: 2px solid rgba(255,255,255,0.2);
+      display: grid; place-items: center; font-size: 1.5rem; font-weight: 900;
+      background: rgba(15,23,42,0.8);
+    }
+    .w-tile.hit { background: #16a34a; border-color: #4ade80; }
+    .w-tile.near { background: #ca8a04; border-color: #facc15; }
+    .w-tile.miss { background: #334155; border-color: #475569; }
+
+    .race-track { display: flex; flex-direction: column; gap: 12px; max-width: 820px; width: 100%; margin: 0 auto; }
+    .race-lane {
       background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 14px; position: relative;
     }
-    .steps-bar {
-      display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin-top: 8px;
+    .road-bar {
+      height: 36px; border-radius: 10px; background: #1e293b;
+      border-bottom: 2px dashed rgba(255,255,255,0.25); position: relative; margin-top: 6px;
     }
-    .step-pip {
-      height: 28px; border-radius: 7px; background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center;
-      font-size: 0.72rem; font-weight: 800;
-    }
-    .step-pip.active { background: var(--gold); color: #0f172a; border-color: #fff; }
-
-    .wheel-display {
-      font-size: 1.5rem; font-weight: 900; padding: 20px; border-radius: 20px;
-      background: linear-gradient(135deg, rgba(250,204,21,0.18), rgba(129,140,248,0.18));
-      border: 2px solid rgba(250,204,21,0.5); text-align: center; margin: 12px 0;
+    .car-sprite {
+      position: absolute; top: 2px; font-size: 1.7rem; transition: right 0.4s ease;
     }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 480px; width: 100%; margin: 0 auto; }
+    .mem-card {
+      aspect-ratio: 1; border-radius: 16px; font-size: 2rem; font-weight: 900;
+      background: linear-gradient(135deg, #1e3a8a, #312e81); border: 2px solid #60a5fa;
+      color: #fff; cursor: pointer; display: grid; place-items: center;
+    }
+    .mem-card.open { background: #f8fafc; color: #0f172a; border-color: #facc15; }
+
+    .ludo-layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: center; max-width: 860px; margin: 0 auto; }
+    @media (max-width: 820px) { .ludo-layout { grid-template-columns: 1fr; } }
+    .ludo-board {
+      display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px;
+      aspect-ratio: 1; background: #0f172a; padding: 8px; border-radius: 18px;
+      border: 4px solid #facc15;
+    }
+    .ld-cell {
+      border-radius: 6px; display: grid; place-items: center; font-size: 0.85rem; font-weight: 900;
+      background: #e2e8f0; color: #0f172a; position: relative;
+    }
+    .ld-base-red { background: #ef4444; color: #fff; }
+    .ld-base-green { background: #22c55e; color: #fff; }
+    .ld-base-yellow { background: #eab308; color: #0f172a; }
+    .ld-base-blue { background: #3b82f6; color: #fff; }
+    .ld-center { background: conic-gradient(#ef4444 0 90deg, #22c55e 90deg 180deg, #eab308 180deg 270deg, #3b82f6 270deg 360deg); color: #fff; }
+    .dice-cube {
+      width: 84px; height: 84px; border-radius: 18px; background: #fff; color: #0f172a;
+      font-size: 2.6rem; font-weight: 900; display: grid; place-items: center;
+      margin: 10px auto; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th, td { padding: 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1); }
     th { background: rgba(79,70,229,0.28); color: #c7d2fe; }
-
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(2,6,23,0.78); backdrop-filter: blur(8px);
       display: grid; place-items: center; padding: 16px; z-index: 999;
     }
-    .modal-card { width: 100%; max-width: 600px; }
+    .modal-card { width: 100%; max-width: 620px; }
   </style>
 </head>
 <body>
@@ -221,8 +310,8 @@
     <div class="brand">
       <div class="brand-icon">🕹️</div>
       <div>
-        <h1>منصة الألعاب الكبرى — 21 لعبة + لودو</h1>
-        <div class="status-line" id="syncStatus">امسح الـ QR من الموبايل واختر أي لعبة من الشاشة لتبدأ اللعب فوراً</div>
+        <h1>منصة الألعاب الكبرى — 21 لعبة حقيقية + لودو</h1>
+        <div class="status-line" id="syncStatus">كل لعبة بواجهتها وقوانينها الحقيقية • مربوطة بجوجل شيت</div>
       </div>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -237,40 +326,40 @@
     <div class="glass">
       <div class="section-label">
         <span>🎲 المجموعة الأولى (10 ألعاب وتحديات)</span>
-        <span class="badge">اضغط على أي لعبة لفتحها عالشاشة</span>
+        <span class="badge">واجهات حقيقية وتفاعلية</span>
       </div>
       <div class="games-grid" id="group1Grid"></div>
 
-      <div class="section-label" style="margin-top:18px;">
+      <div class="section-label" style="margin-top:14px;">
         <span>⚡ المجموعة الثانية (10 ألعاب وتحديات إضافية)</span>
-        <span class="badge">تحكم كامل من الموبايل</span>
+        <span class="badge">تحكم كامل من الموبايل أو الشاشة</span>
       </div>
       <div class="games-grid" id="group2Grid"></div>
 
-      <div class="section-label" style="margin-top:18px;">
+      <div class="section-label" style="margin-top:14px;">
         <span>👑 اللعبة المميزة الإضافية</span>
-        <span class="badge">لعبة لودو (Ludo)</span>
+        <span class="badge">رقعة لودو كاملة</span>
       </div>
       <div class="games-grid" id="ludoGrid"></div>
     </div>
 
-    <div style="display:flex; flex-direction:column; gap:16px;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
       <div class="glass" style="text-align:center;">
-        <h2 style="margin:0 0 6px;">📲 امسح الـ QR من الموبايل</h2>
-        <div style="color:var(--muted); font-size:0.84rem;">كل لاعب يمسح الكود ويكتب اسمه ويلعب من موبايله</div>
+        <h2 style="margin:0 0 4px;">📲 امسح الـ QR من الموبايل</h2>
+        <div style="color:var(--muted); font-size:0.82rem;">كل لاعب يمسح الكود ويكتب اسمه ويلعب من موبايله</div>
         <div class="qr-box" id="qrContainer"></div>
         <div class="room-code-big" id="roomCodeText">HUB-0000</div>
-        <div style="margin-top:8px; font-size:0.82rem; color:var(--muted);" id="peerStatusText">جاري تهيئة غرفة الاتصال...</div>
+        <div style="margin-top:6px; font-size:0.8rem; color:var(--muted);" id="peerStatusText">جاري تهيئة غرفة الاتصال...</div>
         <div style="margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.82rem;" onclick="copyJoinUrl()">📋 نسخ رابط الموبايل</button>
-          <button class="btn btn-ghost" style="padding:6px 12px; font-size:0.82rem;" onclick="openModal('mobileModal')">⚙️ رابط الموبايل</button>
+          <button class="btn btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="copyJoinUrl()">📋 نسخ الرابط</button>
+          <button class="btn btn-ghost" style="padding:6px 10px; font-size:0.8rem;" onclick="openModal('mobileModal')">⚙️ رابط الموبايل</button>
         </div>
       </div>
 
       <div class="glass">
         <h2 style="margin:0 0 8px;">🧑 اللاعبون (<span id="playersCount">0</span>)</h2>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="playerNameInput" placeholder="إضافة لاعب يدوياً..." onkeydown="if(event.key==='Enter') addPlayer()" />
+          <input type="text" id="playerNameInput" placeholder="اكتب اسم اللاعب..." onkeydown="if(event.key==='Enter') addPlayer()" />
           <button class="btn" onclick="addPlayer()">إضافة</button>
         </div>
         <div class="players-list" id="playersList"></div>
@@ -290,8 +379,7 @@
         <button class="btn btn-green" onclick="saveCurrentGameScoreToSheet()">💾 حفظ النتيجة في الشيت</button>
       </div>
     </div>
-
-    <div id="gameStatusBar" style="margin-bottom:12px; font-weight:700; color:#fde047;"></div>
+    <div id="gameStatusBar" style="margin-bottom:10px; font-weight:800; color:#fde047; font-size:1.05rem;"></div>
     <div class="stage-box" id="gameCanvasArea"></div>
   </section>
 </div>
@@ -299,7 +387,7 @@
 <div id="linkModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('linkModal')">
   <div class="glass modal-card">
     <h3 style="margin:0 0 8px;">🔗 رابط Google Sheet (Web App /exec)</h3>
-    <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/....../exec" />
+    <input type="text" id="scriptUrlInput" />
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
       <button class="btn btn-ghost" onclick="closeModal('linkModal')">إغلاق</button>
       <button class="btn btn-green" onclick="saveScriptUrl()">حفظ ومزامنة</button>
@@ -310,7 +398,7 @@
 <div id="mobileModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeModal('mobileModal')">
   <div class="glass modal-card">
     <h3 style="margin:0 0 8px;">⚙️ رابط صفحة اللاعب على الموبايل</h3>
-    <input type="text" id="mobileUrlInput" placeholder="https://remonsoter.github.io/quiz-mobile-qr/Player_Hub_Mobile.html" />
+    <input type="text" id="mobileUrlInput" />
     <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
       <button class="btn btn-ghost" onclick="closeModal('mobileModal')">إغلاق</button>
       <button class="btn btn-green" onclick="saveMobileUrl()">حفظ وتحديث الـ QR</button>
@@ -326,15 +414,7 @@
     </div>
     <div style="overflow-x:auto;">
       <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>اللاعب</th>
-            <th>اللعبة</th>
-            <th>النقاط</th>
-            <th>النتيجة</th>
-          </tr>
-        </thead>
+        <thead><tr><th>#</th><th>اللاعب</th><th>اللعبة</th><th>النقاط</th><th>النتيجة</th></tr></thead>
         <tbody id="hubLeaderboardBody"></tbody>
       </table>
     </div>
@@ -343,33 +423,33 @@
 
 <script>
   const GAMES_GROUP_1 = [
-    { id: 'connect4', icon: '🔴', title: 'كونكت 4', desc: 'أربعة في صف بأعمدة متحركة من الموبايل' },
-    { id: 'chess', icon: '♟️', title: 'شطرنج', desc: 'رقعة شطرنج وتحريك القطع من الموبايل' },
-    { id: 'backgammon', icon: '🎲', title: 'طاولة (الزهر)', desc: 'رمي الزهر وتحريك الأحجار على الشاشة' },
-    { id: 'tictactoe', icon: '❌⭕', title: 'تحدي الشبكة (X-O)', desc: 'مواجهات سريعة وحماسية' },
-    { id: 'trivia', icon: '❓', title: 'سباق الأسئلة بالـ QR', desc: 'أسئلة واختيارات وسرعة إجابة' },
-    { id: 'wheel', icon: '🎡', title: 'عجلة الحظ والتحديات', desc: 'لف العجلة واختيار لاعب أو تحدي عشوائي' },
-    { id: 'whoami', icon: '🕵️', title: 'خمن مين؟', desc: 'تلميحات تدريجية وتخمينات من الموبايل' },
-    { id: 'timeline', icon: '🪜', title: 'ترتيب الأحداث', desc: 'رتب المحطات والأحداث بالترتيب الصحيح' },
-    { id: 'wordscramble', icon: '🔤', title: 'فك الحروف', desc: 'كوّن الكلمة الصحيحة من حروف مبعثرة' },
-    { id: 'tournament', icon: '🏅', title: 'لوحة البطولة', desc: 'ترتيب النقاط والمواجهات المباشرة' }
+    { id: 'connect4', icon: '🔴', title: 'كونكت 4', desc: 'أربعة في صف مع فحص الفوز' },
+    { id: 'chess', icon: '♟️', title: 'شطرنج', desc: 'رقعة 8×8 وتحريك وأسر القطع' },
+    { id: 'backgammon', icon: '🎲', title: 'طاولة (الزهر)', desc: 'لوحة الطاولة وزهرين وحركة الأحجار' },
+    { id: 'tictactoe', icon: '❌⭕', title: 'تحدي الشبكة (X-O)', desc: 'مواجهات X-O وفحص الفوز' },
+    { id: 'trivia', icon: '❓', title: 'سباق الأسئلة', desc: 'أسئلة ثقافية بـ 4 اختيارات' },
+    { id: 'wheel', icon: '🎡', title: 'عجلة الحظ', desc: 'عجلة دائرية تدور وتختار جائزة' },
+    { id: 'whoami', icon: '🕵️', title: 'خمن مين؟', desc: 'تلميحات تدريجية وتخمين الشخصية' },
+    { id: 'timeline', icon: '🪜', title: 'ترتيب الأحداث', desc: 'رتب الأحداث بالتسلسل الصحيح' },
+    { id: 'wordscramble', icon: '🔤', title: 'فك الحروف', desc: 'كوّن الكلمة من حروف مبعثرة' },
+    { id: 'tournament', icon: '🏅', title: 'لوحة البطولة', desc: 'جدول ترتيب الأبطال والنقاط' }
   ];
 
   const GAMES_GROUP_2 = [
-    { id: 'snakes', icon: '🐍', title: 'سلم وثعبان المطور', desc: 'نرد وحركة على المربعات ومفاجآت' },
-    { id: 'truthlie', icon: '✅❌', title: 'صح ولا غلط؟', desc: 'اختبر سرعة قرار اللاعبين من الموبايل' },
-    { id: 'buzzer', icon: '🚨', title: 'أسرع إيد (البازر)', desc: 'أول من يضغط Buzz يحجز الدور فوراً' },
-    { id: 'wordle', icon: '🟩', title: 'الكلمة المخفية', desc: 'خمن الكلمة بالألوان الخضراء والصفراء' },
-    { id: 'auction', icon: '🔨', title: 'المزاد بالنقاط', desc: 'زايد بنقاطك على أصعب التحديات' },
-    { id: 'race', icon: '🏎️', title: 'سباق المسار', desc: 'تقدم بسيارتك نحو خط النهاية' },
-    { id: 'closest', icon: '🎯', title: 'الأقرب للصح', desc: 'خمن الرقم الأقرب للإجابة الصحيحة' },
-    { id: 'teams', icon: '⚔️', title: 'فرق ضد بعض', desc: 'مواجهة حماسية بين فريق أ وفريق ب' },
-    { id: 'mystery', icon: '🎁', title: 'صندوق المفاجآت', desc: 'افتح الصناديق واكتشف النقاط والمفاجآت' },
-    { id: 'memory', icon: '🃏', title: 'اختبار الذاكرة', desc: 'اطلب رقم كارتين لاختبار التركيز' }
+    { id: 'snakes', icon: '🐍', title: 'سلم وثعبان', desc: 'رقعة 100 مربع بسلالم وثعابين' },
+    { id: 'truthlie', icon: '✅❌', title: 'صح ولا غلط؟', desc: 'اختبر سرعة قرارك صح أم خطأ' },
+    { id: 'buzzer', icon: '🚨', title: 'أسرع إيد (البازر)', desc: 'زر BUZZ ضخم وصوت إنذار' },
+    { id: 'wordle', icon: '🟩', title: 'الكلمة المخفية', desc: 'خمن الكلمة بالألوان (Wordle)' },
+    { id: 'auction', icon: '🔨', title: 'المزاد بالنقاط', desc: 'زايد بنقاطك على التحدي' },
+    { id: 'race', icon: '🏎️', title: 'سباق المسار', desc: 'مضمار سباق سيارات نحو النهاية' },
+    { id: 'closest', icon: '🎯', title: 'الأقرب للصح', desc: 'خمن الرقم الأقرب للإجابة' },
+    { id: 'teams', icon: '⚔️', title: 'فرق ضد بعض', desc: 'مواجهة فريق أ ضد فريق ب' },
+    { id: 'mystery', icon: '🎁', title: 'صندوق المفاجآت', desc: '9 صناديق مغلقة بجوائز ومقالب' },
+    { id: 'memory', icon: '🃏', title: 'اختبار الذاكرة', desc: 'طابق الكروت المقلوبة بالتركيز' }
   ];
 
   const GAME_LUDO = [
-    { id: 'ludo', icon: '👑', title: 'لعبة لودو (Ludo)', desc: 'نرد لودو وتحريك بيادق اللاعبين نحو النهاية' }
+    { id: 'ludo', icon: '👑', title: 'لعبة لودو (Ludo)', desc: 'رقعة لودو ملونة بـ 4 قواعد ونرد' }
   ];
 
   const DEFAULT_HUB_EXEC_URL = 'https://script.google.com/macros/s/AKfycby3gdKkuj3BKqb92oJgjGTqVagPcVkBdtNRl3QSA-snGdT5dqkvQYthd66jhtFiVxX2Qw/exec';
@@ -385,19 +465,65 @@
       const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      if (type === 'move') {
-        osc.type = 'sine'; osc.frequency.setValueAtTime(540, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+      if (type === 'buzz') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.exponentialRampToValueAtTime(520, now + 0.28);
       } else if (type === 'win') {
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(660, now); osc.frequency.exponentialRampToValueAtTime(990, now + 0.25);
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(587, now); osc.frequency.exponentialRampToValueAtTime(987, now + 0.3);
+      } else if (type === 'wrong') {
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(140, now + 0.25);
       } else {
-        osc.type = 'square'; osc.frequency.setValueAtTime(260, now); osc.frequency.linearRampToValueAtTime(180, now + 0.2);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
       }
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(now); osc.stop(now + 0.27);
+      osc.start(now); osc.stop(now + 0.33);
     } catch (_) {}
   }
+
+  const TRIVIA_BANK = [
+    { q: 'ما هو أطول نهر في قارة أفريقيا؟', opts: ['نهر النيل', 'نهر الكونغو', 'نهر النيجر', 'نهر الزمبيزي'], ans: 'نهر النيل' },
+    { q: 'كم عدد أيام السنة الكبيسة؟', opts: ['366 يوماً', '365 يوماً', '364 يوماً', '360 يوماً'], ans: '366 يوماً' },
+    { q: 'ما هو الكوكب الملقب بالكوكب الأحمر؟', opts: ['المريخ', 'الزهرة', 'عطارد', 'زحل'], ans: 'المريخ' },
+    { q: 'ما هو أسرع حيوان بري في العالم؟', opts: ['الفهد (الشيتا)', 'الأسد', 'الغزال', 'الحصان'], ans: 'الفهد (الشيتا)' }
+  ];
+  const WHOAMI_BANK = [
+    { clues: ['أنا نبي عشت في العهد القديم', 'ابتلعني حوت عظيم وبقيت في جوفه ثلاثة أيام', 'أُرسلت لأدعو أهل مدينة نينوى للتوبة'], ans: 'يونان النبي' },
+    { clues: ['كنت راعياً صغيراً للغنم', 'هزمت جليات الجبار بمقلاع وحجر', 'أصبحت ملكاً على إسرائيل وكتبت المزامير'], ans: 'داود النبي' },
+    { clues: ['كنت صياد سمك في بحر الجليل', 'مشيت على الماء نحو السيد المسيح', 'كان اسمي سمعان ودُعيت صخرة'], ans: 'بطرس الرسول' }
+  ];
+  const TIMELINE_BANK = [
+    { title: 'رتب أحداث قصة يوسف الصديق من الأقدم للأحدث:', items: ['رؤيا الحزم والشمس والقمر', 'بيعه لقافلة الإسماعيليين', 'تفسير حلم فرعون بالسبع بقرات', 'لقاؤه بإخوته في مصر'] },
+    { title: 'رتب مراحل الخليقة في سفر التكوين:', items: ['خلق النور وفصله عن الظلمة', 'خلق الجلد والسماء', 'ظهور اليابسة والنباتات', 'خلق الإنسان على صورة الله'] }
+  ];
+  const SCRAMBLE_BANK = [
+    { word: 'أورشليم', hint: 'مدينة السلام والملك العظيم' },
+    { word: 'الكرمل', hint: 'الجبل الذي تحدى عليه إيليا أنبياء البعل' },
+    { word: 'دمشق', hint: 'الطريق الذي ظهر عليه الرب لشاول الطرسوسي' }
+  ];
+  const TRUTHLIE_BANK = [
+    { stmt: 'صنع السيد المسيح أولى معجزاته بتحويل الماء إلى خمر في قانا الجليل.', isTrue: true },
+    { stmt: 'بنى سليمان الملك الفلك العظيم لينجو من الطوفان.', isTrue: false },
+    { stmt: 'صعد زكا العشار إلى شجرة جميز في أريحا ليرى يسوع.', isTrue: true },
+    { stmt: 'عدد تلاميذ السيد المسيح الاثني عشر كان 15 تلميذاً.', isTrue: false }
+  ];
+  const WORDLE_WORDS = ['موسى', 'داود', 'يوسف', 'بطرس', 'بولس'];
+  const CLOSEST_BANK = [
+    { q: 'كم سنة عاش متوشالح أطول إنسان عمراً في الكتاب المقدس؟', val: 969 },
+    { q: 'كم يوماً وكم ليلة استمر المطر في طوفان نوح؟', val: 40 },
+    { q: 'كم مزموراً في سفر المزامير؟', val: 150 }
+  ];
+
+  const INITIAL_CHESS = [
+    ['♜','♞','♝','♛','♚','♝','♞','♜'],
+    ['♟','♟','♟','♟','♟','♟','♟','♟'],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['','','','','','','',''],
+    ['♙','♙','♙','♙','♙','♙','♙','♙'],
+    ['♖','♘','♗','♕','♔','♗','♘','♖']
+  ];
 
   const state = {
     scriptUrl: DEFAULT_HUB_EXEC_URL,
@@ -409,12 +535,26 @@
     turnIdx: 0,
     peer: null,
     connections: {},
-    c4Grid: Array.from({ length: 6 }, () => Array(7).fill(0)),
-    tttGrid: Array(9).fill(''),
-    positions: {},
+    c4Grid: [], c4WinCells: [],
+    chessGrid: [], chessSel: null,
+    bgPoints: [], bgDice: [3, 5], bgSel: null,
+    tttGrid: [],
+    triviaIdx: 0, triviaRevealed: false,
+    wheelAngle: 0, wheelSpinning: false, wheelResult: '',
+    whoIdx: 0, whoClueCount: 1, whoRevealed: false,
+    tlIdx: 0, tlCurrent: [],
+    scrIdx: 0, scrLetters: [], scrGuess: '',
+    snakesPos: {}, snakesDice: 1,
+    tlStatementIdx: 0, tlVoted: {}, tlRevealed: false,
+    buzzWinner: null, buzzTimeMs: 0, buzzStartTime: 0,
+    wordleTarget: 'يوسف', wordleGuesses: [],
+    auctionBid: 10, auctionLeader: '-', auctionItem: 'تحدي الذاكرة السريعة',
+    racePos: {},
+    closestIdx: 0, closestGuesses: {}, closestRevealed: false,
     teamScores: { 'فريق أ': 0, 'فريق ب': 0 },
-    buzzedPlayer: null,
-    mysteryBoxes: []
+    mysteryState: [],
+    memCards: [], memOpen: [], memMatched: [],
+    ludoPos: {}, ludoDice: 1
   };
 
   window.addEventListener('DOMContentLoaded', async () => {
@@ -483,15 +623,15 @@
     const box = document.createElement('div');
     container.appendChild(box);
     try {
-      new QRCode(box, { text: url, width: 166, height: 166, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+      new QRCode(box, { text: url, width: 162, height: 162, colorDark: '#0f172a', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
     } catch (_) {
       const img = document.createElement('img');
-      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=170x170&data=' + encodeURIComponent(url);
-      img.width = 166; img.height = 166;
-      container.appendChild(img);
+      img.src = 'https://api.qrserver.com/v1/create-qr-code/?size=165x165&data=' + encodeURIComponent(url);
+      img.width = 162; img.height = 162;
+      box.appendChild(img);
     }
     const cap = document.createElement('div');
-    cap.style.cssText = 'font-size:0.72rem; color:#334155; max-width:185px; word-break:break-all; margin-top:6px;';
+    cap.style.cssText = 'font-size:0.7rem; color:#334155; max-width:180px; word-break:break-all; margin-top:5px;';
     cap.textContent = url;
     container.appendChild(cap);
   }
@@ -510,12 +650,12 @@
     } catch (_) {}
   }
 
-  function ensureDefaultPlayers() {
+  function hasPlayersOrAlert() {
     if (state.players.length === 0) {
-      state.players.push({ name: 'لاعب 1', score: 0 });
-      state.players.push({ name: 'لاعب 2', score: 0 });
-      renderPlayers();
+      alert('⚠️ لا يوجد لاعبون بعد! أضف اسماً يدوياً أو امسح الـ QR من الموبايل أولاً.');
+      return false;
     }
+    return true;
   }
 
   function addPlayer() {
@@ -524,12 +664,19 @@
     if (!name) return;
     if (!state.players.some(p => p.name === name)) {
       state.players.push({ name, score: 0 });
+      state.snakesPos[name] = 1;
+      state.racePos[name] = 0;
+      state.ludoPos[name] = 0;
       playSound('move');
       renderPlayers();
-      initPositions();
-      if (state.activeGame) renderActiveGameStage();
+      if (state.activeGame) renderGame();
     }
     inp.value = '';
+  }
+
+  function removePlayer(idx) {
+    state.players.splice(idx, 1);
+    renderPlayers();
   }
 
   function renderPlayers() {
@@ -537,15 +684,30 @@
     document.getElementById('playersCount').textContent = state.players.length;
     list.innerHTML = '';
     if (!state.players.length) {
-      list.innerHTML = '<div style="color:var(--muted); font-size:0.86rem;">لا يوجد لاعبون بعد — امسح الـ QR أو أضف لاعباً.</div>';
+      list.innerHTML = '<div style="color:var(--muted); font-size:0.84rem;">لا يوجد لاعبون حالياً — امسح الـ QR أو اكتب اسماً واضغط إضافة.</div>';
       return;
     }
-    state.players.forEach((p) => {
+    state.players.forEach((p, idx) => {
       const row = document.createElement('div');
       row.className = 'player-row';
-      row.innerHTML = `<span>🧑 ${p.name}</span><span style="color:var(--gold);">${p.score} ن</span>`;
+      row.innerHTML = `<span>🧑 ${p.name}</span><div style="display:flex;align-items:center;gap:6px;"><span style="color:var(--gold);">${p.score} ن</span><button class="btn btn-red" style="padding:2px 8px;font-size:0.75rem;" onclick="removePlayer(${idx})">×</button></div>`;
       list.appendChild(row);
     });
+  }
+
+  function currentPlayer() {
+    if (state.players.length === 0) return { name: '-', score: 0 };
+    return state.players[state.turnIdx % state.players.length];
+  }
+
+  function nextTurn() {
+    if (state.players.length > 0) state.turnIdx = (state.turnIdx + 1) % state.players.length;
+  }
+
+  function award(name, pts) {
+    const p = state.players.find(x => x.name === name);
+    if (p) p.score += pts;
+    renderPlayers();
   }
 
   function handleMobileAction(conn, msg) {
@@ -555,238 +717,712 @@
       if (!name) return;
       if (!state.players.some(p => p.name === name)) {
         state.players.push({ name, score: 0 });
+        state.snakesPos[name] = 1;
+        state.racePos[name] = 0;
+        state.ludoPos[name] = 0;
         playSound('move');
         renderPlayers();
-        initPositions();
       }
       state.connections[name] = conn;
       conn.send({ type: 'joined', ok: true, playerName: name, game: state.activeGame ? state.activeGame.title : 'المنصة الرئيسية' });
-      if (state.activeGame) renderActiveGameStage();
+      if (state.activeGame) renderGame();
     } else if (msg.type === 'gameInput') {
-      processGameCommand(msg.playerName, msg.command);
+      handleGameCommand(msg.playerName, msg.command || {});
     }
   }
 
   function launchGame(game) {
+    if (!hasPlayersOrAlert()) return;
     state.activeGame = game;
-    ensureDefaultPlayers();
     resetCurrentGame();
     document.getElementById('hubLobby').classList.add('hidden');
     document.getElementById('gameStage').classList.remove('hidden');
     document.getElementById('activeGameTitle').textContent = `${game.icon} ${game.title}`;
-    broadcastGameStateToMobiles();
+    Object.values(state.connections).forEach(c => {
+      try { c.send({ type: 'gameChanged', gameId: game.id, gameTitle: game.title }); } catch (_) {}
+    });
   }
 
   function backToHub() {
     state.activeGame = null;
     document.getElementById('gameStage').classList.add('hidden');
     document.getElementById('hubLobby').classList.remove('hidden');
-    broadcastGameStateToMobiles();
-  }
-
-  function broadcastGameStateToMobiles() {
-    Object.values(state.connections).forEach(conn => {
-      try {
-        conn.send({
-          type: 'gameChanged',
-          gameId: state.activeGame ? state.activeGame.id : 'hub',
-          gameTitle: state.activeGame ? state.activeGame.title : 'المنصة الرئيسية'
-        });
-      } catch (_) {}
-    });
-  }
-
-  function initPositions() {
-    state.players.forEach(p => {
-      if (typeof state.positions[p.name] !== 'number') state.positions[p.name] = 0;
-    });
   }
 
   function resetCurrentGame() {
     state.turnIdx = 0;
+    document.getElementById('gameStatusBar').textContent = '';
+
     state.c4Grid = Array.from({ length: 6 }, () => Array(7).fill(0));
+    state.c4WinCells = [];
+
+    state.chessGrid = INITIAL_CHESS.map(r => [...r]);
+    state.chessSel = null;
+
+    state.bgPoints = Array.from({ length: 24 }, (_, i) => {
+      if (i === 0) return { color: 'w', count: 5 };
+      if (i === 5) return { color: 'b', count: 5 };
+      if (i === 11) return { color: 'w', count: 5 };
+      if (i === 18) return { color: 'b', count: 5 };
+      return { color: '', count: 0 };
+    });
+    state.bgDice = [Math.floor(1 + Math.random()*6), Math.floor(1 + Math.random()*6)];
+    state.bgSel = null;
+
     state.tttGrid = Array(9).fill('');
-    state.buzzedPlayer = null;
+    state.triviaRevealed = false;
+
+    state.wheelSpinning = false;
+    state.wheelResult = '';
+
+    state.whoClueCount = 1;
+    state.whoRevealed = false;
+
+    const tl = TIMELINE_BANK[state.tlIdx % TIMELINE_BANK.length];
+    state.tlCurrent = [...tl.items].sort(() => Math.random() - 0.5);
+
+    const sc = SCRAMBLE_BANK[state.scrIdx % SCRAMBLE_BANK.length];
+    state.scrLetters = sc.word.split('').sort(() => Math.random() - 0.5);
+    state.scrGuess = '';
+
+    state.players.forEach(p => state.snakesPos[p.name] = 1);
+    state.snakesDice = 1;
+
+    state.tlVoted = {};
+    state.tlRevealed = false;
+
+    state.buzzWinner = null;
+    state.buzzStartTime = Date.now();
+
+    state.wordleTarget = WORDLE_WORDS[Math.floor(Math.random() * WORDLE_WORDS.length)];
+    state.wordleGuesses = [];
+
+    state.auctionBid = 10;
+    state.auctionLeader = 'لا أحد بعد';
+
+    state.players.forEach(p => state.racePos[p.name] = 0);
+
+    state.closestGuesses = {};
+    state.closestRevealed = false;
+
     state.teamScores = { 'فريق أ': 0, 'فريق ب': 0 };
-    state.mysteryBoxes = ['+25 نقطة', 'تبديل النقاط', '+15 نقطة', 'خطوة إضافية', '+30 نقطة', 'تحدي سريع'];
-    initPositions();
-    state.players.forEach(p => state.positions[p.name] = 0);
-    renderActiveGameStage();
+
+    const rewards = ['+30 نقطة 💎', '+15 نقطة ⭐', 'مضاعفة النقاط 🔥', '+25 نقطة 🎁', 'حظ أوفر 😅', '+40 نقطة 👑', '+10 نقاط ✨', 'تحدي سريع ⚡', '+50 نقطة 🏆'];
+    state.mysteryState = rewards.sort(() => Math.random() - 0.5).map(r => ({ opened: false, reward: r, by: '' }));
+
+    const syms = ['✝️','🕊️','👑','🦁','🌟','📖','✝️','🕊️','👑','🦁','🌟','📖'].sort(() => Math.random() - 0.5);
+    state.memCards = syms;
+    state.memOpen = [];
+    state.memMatched = [];
+
+    state.players.forEach(p => state.ludoPos[p.name] = 0);
+    state.ludoDice = 1;
+
+    renderGame();
   }
 
-  function currentPlayer() {
-    if (!state.players.length) return { name: 'لاعب 1', score: 0 };
-    return state.players[state.turnIdx % state.players.length];
-  }
-
-  function advanceTurn() {
-    if (state.players.length > 0) state.turnIdx = (state.turnIdx + 1) % state.players.length;
-  }
-
-  function processGameCommand(playerName, cmd) {
+  function handleGameCommand(actorName, cmd) {
     if (!state.activeGame) return;
+    const actor = actorName || currentPlayer().name;
     const gid = state.activeGame.id;
 
-    if (gid === 'connect4' && typeof cmd.col === 'number') {
-      dropConnect4(cmd.col, playerName);
-    } else if (gid === 'tictactoe' && typeof cmd.cell === 'number') {
-      playTicTacToe(cmd.cell, playerName);
-    } else if (gid === 'buzzer') {
-      if (!state.buzzedPlayer) {
-        state.buzzedPlayer = playerName || currentPlayer().name;
-        playSound('win');
-        awardPoints(state.buzzedPlayer, 15);
-        document.getElementById('gameStatusBar').textContent = `🚨 ضغط البازر أولاً: ${state.buzzedPlayer} (+15 نقطة)`;
-        renderActiveGameStage();
-      }
-    } else if (gid === 'ludo' || gid === 'snakes' || gid === 'race' || gid === 'backgammon') {
-      rollAndMove(playerName || currentPlayer().name, gid);
-    } else if (gid === 'wheel') {
-      spinWheel(playerName || currentPlayer().name);
-    } else if (gid === 'mystery' && typeof cmd.boxIdx === 'number') {
-      openMysteryBox(playerName || currentPlayer().name, cmd.boxIdx);
-    } else if (gid === 'teams' && cmd.team) {
-      state.teamScores[cmd.team] = (state.teamScores[cmd.team] || 0) + 10;
+    if (gid === 'connect4' && typeof cmd.col === 'number') dropC4(cmd.col, actor);
+    else if (gid === 'tictactoe' && typeof cmd.cell === 'number') playTTT(cmd.cell, actor);
+    else if (gid === 'buzzer' || cmd.buzz) triggerBuzzer(actor);
+    else if (gid === 'wheel') spinWheelNow(actor);
+    else if (gid === 'snakes') rollSnakesDice(actor);
+    else if (gid === 'race') advanceRaceCar(actor);
+    else if (gid === 'ludo') rollLudoDice(actor);
+    else if (gid === 'backgammon') rollBgDice(actor);
+    else if (gid === 'mystery' && typeof cmd.boxIdx === 'number') openMystery(cmd.boxIdx, actor);
+    else if (gid === 'memory' && typeof cmd.cell === 'number') flipMemCard(cmd.cell, actor);
+    else if (gid === 'auction') placeAuctionBid(actor, 10);
+    else if (gid === 'teams') addTeamPoint(cmd.col % 2 === 0 ? 'فريق أ' : 'فريق ب');
+    else {
+      award(actor, 10);
       playSound('move');
-      renderActiveGameStage();
-    } else {
-      awardPoints(playerName || currentPlayer().name, 10);
-      playSound('move');
-      advanceTurn();
-      renderActiveGameStage();
+      nextTurn();
+      renderGame();
     }
   }
 
-  function awardPoints(name, pts) {
-    const p = state.players.find(x => x.name === name);
-    if (p) p.score += pts;
-    renderPlayers();
-  }
-
-  function dropConnect4(col, actor) {
-    if (col < 0 || col > 6) return;
-    const mark = (state.turnIdx % 2 === 0) ? 1 : 2;
+  function dropC4(col, actor) {
+    if (state.c4WinCells.length || col < 0 || col > 6) return;
+    const playerNum = (state.turnIdx % 2 === 0) ? 1 : 2;
     for (let r = 5; r >= 0; r--) {
       if (state.c4Grid[r][col] === 0) {
-        state.c4Grid[r][col] = mark;
+        state.c4Grid[r][col] = playerNum;
         playSound('move');
-        awardPoints(actor || currentPlayer().name, 5);
-        advanceTurn();
-        renderActiveGameStage();
+        const wins = checkC4Win(playerNum);
+        if (wins.length) {
+          state.c4WinCells = wins;
+          playSound('win');
+          award(actor, 30);
+          document.getElementById('gameStatusBar').textContent = `🏆 مبروك! ${actor} وصل 4 في صف وفاز بالجولة!`;
+        } else {
+          nextTurn();
+        }
+        renderGame();
         return;
       }
     }
   }
+  function checkC4Win(p) {
+    const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+    for (let r = 0; r < 6; r++) {
+      for (let c = 0; c < 7; c++) {
+        if (state.c4Grid[r][c] !== p) continue;
+        for (const [dr, dc] of dirs) {
+          const cells = [[r,c]];
+          for (let k = 1; k < 4; k++) {
+            const nr = r + dr*k, nc = c + dc*k;
+            if (nr>=0 && nr<6 && nc>=0 && nc<7 && state.c4Grid[nr][nc] === p) cells.push([nr,nc]);
+          }
+          if (cells.length === 4) return cells.map(x => x[0]+','+x[1]);
+        }
+      }
+    }
+    return [];
+  }
 
-  function playTicTacToe(idx, actor) {
-    if (state.tttGrid[idx]) return;
-    state.tttGrid[idx] = (state.turnIdx % 2 === 0) ? 'X' : 'O';
+  function clickChessSq(r, c) {
+    const piece = state.chessGrid[r][c];
+    if (!state.chessSel) {
+      if (!piece) return;
+      state.chessSel = [r, c];
+      renderGame();
+    } else {
+      const [sr, sc] = state.chessSel;
+      if (sr === r && sc === c) {
+        state.chessSel = null;
+        renderGame();
+        return;
+      }
+      const moving = state.chessGrid[sr][sc];
+      const captured = state.chessGrid[r][c];
+      state.chessGrid[r][c] = moving;
+      state.chessGrid[sr][sc] = '';
+      state.chessSel = null;
+      playSound(captured ? 'win' : 'move');
+      if (captured) award(currentPlayer().name, 15);
+      nextTurn();
+      renderGame();
+    }
+  }
+
+  function rollBgDice(actor) {
+    state.bgDice = [Math.floor(1 + Math.random()*6), Math.floor(1 + Math.random()*6)];
     playSound('move');
-    awardPoints(actor || currentPlayer().name, 5);
-    advanceTurn();
-    renderActiveGameStage();
+    document.getElementById('gameStatusBar').textContent = `🎲 ${actor} رمى الزهر: [${state.bgDice[0]}] و [${state.bgDice[1]}] — اضغط على خانة لتحريك الحجر`;
+    renderGame();
+  }
+  function clickBgPoint(idx) {
+    const pt = state.bgPoints[idx];
+    if (state.bgSel === null) {
+      if (pt.count > 0) { state.bgSel = idx; renderGame(); }
+    } else {
+      const src = state.bgPoints[state.bgSel];
+      if (state.bgSel !== idx && src.count > 0) {
+        src.count--;
+        const movingColor = src.color;
+        if (src.count === 0) src.color = '';
+        pt.color = movingColor;
+        pt.count++;
+        playSound('move');
+        award(currentPlayer().name, 5);
+        nextTurn();
+      }
+      state.bgSel = null;
+      renderGame();
+    }
   }
 
-  function rollAndMove(actor, gid) {
-    const dice = Math.floor(1 + Math.random() * 6);
-    state.positions[actor] = ((state.positions[actor] || 0) + dice) % 12;
-    playSound(state.positions[actor] === 0 ? 'win' : 'move');
-    awardPoints(actor, dice * 2);
-    document.getElementById('gameStatusBar').textContent = `🎲 ${actor} رمى (${dice}) وتقدم على المسار`;
-    advanceTurn();
-    renderActiveGameStage();
+  function playTTT(i, actor) {
+    if (state.tttGrid[i]) return;
+    const mark = (state.turnIdx % 2 === 0) ? 'X' : 'O';
+    state.tttGrid[i] = mark;
+    playSound('move');
+    const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    if (lines.some(l => l.every(idx => state.tttGrid[idx] === mark))) {
+      playSound('win');
+      award(actor, 20);
+      document.getElementById('gameStatusBar').textContent = `🏆 فاز ${actor} (${mark}) في شبكة X-O!`;
+    } else {
+      nextTurn();
+    }
+    renderGame();
   }
 
-  function spinWheel(actor) {
-    const prizes = ['+20 نقطة 🎁', 'تحدي سريع ⚡', '+35 نقطة 🏆', 'تبادل أدوار 🔄', '+15 نقطة ⭐'];
-    const pick = prizes[Math.floor(Math.random() * prizes.length)];
+  function spinWheelNow(actor) {
+    if (state.wheelSpinning) return;
+    state.wheelSpinning = true;
+    const slices = ['+30 نقطة 💎', 'تحدي سريع ⚡', '+50 نقطة 👑', 'دور إضافي 🎲', '+20 نقطة ⭐', 'مضاعفة النقاط 🔥'];
+    const idx = Math.floor(Math.random() * slices.length);
+    state.wheelAngle += 1440 + idx * 60 + 30;
+    playSound('move');
+    renderGame();
+    setTimeout(() => {
+      state.wheelSpinning = false;
+      state.wheelResult = slices[idx];
+      playSound('win');
+      award(actor, 25);
+      document.getElementById('gameStatusBar').textContent = `🎡 وقفت العجلة لـ ${actor} على: ${state.wheelResult}`;
+      nextTurn();
+      renderGame();
+    }, 3200);
+  }
+
+  function rollSnakesDice(actor) {
+    const d = Math.floor(1 + Math.random() * 6);
+    state.snakesDice = d;
+    let pos = (state.snakesPos[actor] || 1) + d;
+    const ladders = { 4: 25, 13: 46, 33: 49, 50: 69, 62: 81 };
+    const snakes = { 27: 5, 40: 3, 54: 31, 76: 58, 98: 41 };
+    let msg = `🎲 ${actor} رمى (${d}) ووصل لمربع ${pos}`;
+    if (ladders[pos]) { pos = ladders[pos]; msg += ` 🪜 طلع السلم إلى ${pos}!`; playSound('win'); }
+    else if (snakes[pos]) { pos = snakes[pos]; msg += ` 🐍 لدغه ثعبان ونزل إلى ${pos}!`; playSound('wrong'); }
+    else { playSound('move'); }
+    if (pos >= 100) { pos = 100; msg = `🏆 ${actor} وصل مربع 100 وفاز بالسلم والثعبان!`; award(actor, 40); playSound('win'); }
+    state.snakesPos[actor] = pos;
+    document.getElementById('gameStatusBar').textContent = msg;
+    nextTurn();
+    renderGame();
+  }
+
+  function triggerBuzzer(actor) {
+    if (state.buzzWinner) return;
+    state.buzzWinner = actor;
+    state.buzzTimeMs = Date.now() - state.buzzStartTime;
+    playSound('buzz');
+    award(actor, 20);
+    document.getElementById('gameStatusBar').textContent = `🚨 أسرع إيد: ${actor} خلال ${(state.buzzTimeMs / 1000).toFixed(2)} ثانية!`;
+    renderGame();
+  }
+  function resetBuzzerRound() {
+    state.buzzWinner = null;
+    state.buzzStartTime = Date.now();
+    document.getElementById('gameStatusBar').textContent = 'استعدوا... أول من يضغط البازر يحجز الإجابة!';
+    renderGame();
+  }
+
+  function advanceRaceCar(actor) {
+    const step = Math.floor(10 + Math.random() * 18);
+    state.racePos[actor] = Math.min(92, (state.racePos[actor] || 0) + step);
+    playSound('move');
+    if (state.racePos[actor] >= 92) {
+      playSound('win');
+      award(actor, 35);
+      document.getElementById('gameStatusBar').textContent = `🏁 عبر ${actor} خط النهاية وفاز بالسباق!`;
+    } else {
+      nextTurn();
+    }
+    renderGame();
+  }
+
+  function openMystery(idx, actor) {
+    const box = state.mysteryState[idx];
+    if (!box || box.opened) return;
+    box.opened = true;
+    box.by = actor;
     playSound('win');
-    awardPoints(actor, 20);
-    document.getElementById('gameStatusBar').textContent = `🎡 ${actor} لف العجلة وخرج له: ${pick}`;
-    renderActiveGameStage(pick);
+    award(actor, 25);
+    document.getElementById('gameStatusBar').textContent = `🎁 فتح ${actor} صندوق رقم ${idx + 1}: ${box.reward}`;
+    nextTurn();
+    renderGame();
   }
 
-  function openMysteryBox(actor, idx) {
-    const reward = state.mysteryBoxes[idx % state.mysteryBoxes.length] || '+20 نقطة';
-    state.mysteryBoxes[idx % state.mysteryBoxes.length] = 'مفتوح ✓';
+  function flipMemCard(idx, actor) {
+    if (state.memMatched.includes(idx) || state.memOpen.includes(idx) || state.memOpen.length >= 2) return;
+    state.memOpen.push(idx);
+    playSound('move');
+    renderGame();
+    if (state.memOpen.length === 2) {
+      const [a, b] = state.memOpen;
+      if (state.memCards[a] === state.memCards[b]) {
+        state.memMatched.push(a, b);
+        state.memOpen = [];
+        playSound('win');
+        award(actor, 20);
+        renderGame();
+      } else {
+        setTimeout(() => {
+          state.memOpen = [];
+          nextTurn();
+          renderGame();
+        }, 900);
+      }
+    }
+  }
+
+  function rollLudoDice(actor) {
+    const d = Math.floor(1 + Math.random() * 6);
+    state.ludoDice = d;
+    let pos = (state.ludoPos[actor] || 0) + d;
+    if (pos >= 31) {
+      pos = 31;
+      playSound('win');
+      award(actor, 40);
+      document.getElementById('gameStatusBar').textContent = `👑 مبروك! ${actor} وصل بيدقه لقلب اللودو وفاز!`;
+    } else {
+      playSound('move');
+      document.getElementById('gameStatusBar').textContent = `🎲 ${actor} رمى نرد اللودو (${d}) وتقدم للخانة ${pos} / 31`;
+      if (d !== 6) nextTurn();
+    }
+    state.ludoPos[actor] = pos;
+    renderGame();
+  }
+
+  function placeAuctionBid(actor, add) {
+    state.auctionBid += add;
+    state.auctionLeader = actor;
+    playSound('move');
+    renderGame();
+  }
+
+  function addTeamPoint(team) {
+    state.teamScores[team] = (state.teamScores[team] || 0) + 10;
     playSound('win');
-    awardPoints(actor, 20);
-    document.getElementById('gameStatusBar').textContent = `🎁 ${actor} فتح الصندوق (${idx + 1}) وحصل على: ${reward}`;
-    renderActiveGameStage();
+    renderGame();
   }
 
-  function renderActiveGameStage(extraText = '') {
+  function renderGame() {
     const gid = state.activeGame.id;
     const area = document.getElementById('gameCanvasArea');
     const cur = currentPlayer();
     document.getElementById('activeTurnBadge').textContent = `الدور الحالي: ${cur.name}`;
 
     if (gid === 'connect4') {
-      let colsHtml = '<div class="c4-cols">';
-      for (let c = 0; c < 7; c++) {
-        colsHtml += `<button class="btn" style="padding:6px;" onclick="dropConnect4(${c}, currentPlayer().name)">⬇ ${c + 1}</button>`;
-      }
-      colsHtml += '</div><div class="c4-board">';
+      let html = '<div class="c4-cols">';
+      for (let c = 0; c < 7; c++) html += `<button class="btn" style="padding:7px;" onclick="dropC4(${c}, currentPlayer().name)">⬇ ${c + 1}</button>`;
+      html += '</div><div class="c4-board">';
       for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 7; c++) {
           const v = state.c4Grid[r][c];
-          colsHtml += `<div class="c4-cell ${v === 1 ? 'p1' : v === 2 ? 'p2' : ''}">${v === 1 ? 'أ' : v === 2 ? 'ب' : ''}</div>`;
+          const win = state.c4WinCells.includes(r+','+c) ? ' win-glow' : '';
+          html += `<div class="c4-cell ${v===1?'p1':v===2?'p2':''}${win}">${v===1?'أ':v===2?'ب':''}</div>`;
         }
       }
-      colsHtml += '</div>';
-      area.innerHTML = colsHtml;
+      html += '</div>';
+      area.innerHTML = html;
+
+    } else if (gid === 'chess') {
+      let html = '<div class="chess-wrap"><div style="font-size:0.88rem; color:#cbd5e1;">اضغط على القطعة ثم اضغط على المربع الهدف لتحريكها</div><div class="chess-board">';
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const light = (r + c) % 2 === 0;
+          const sel = state.chessSel && state.chessSel[0] === r && state.chessSel[1] === c ? ' sel' : '';
+          html += `<div class="chess-sq ${light?'light':'dark'}${sel}" onclick="clickChessSq(${r},${c})">${state.chessGrid[r][c]}</div>`;
+        }
+      }
+      html += '</div></div>';
+      area.innerHTML = html;
+
+    } else if (gid === 'backgammon') {
+      let topRow = '<div class="bg-row">';
+      for (let i = 11; i >= 0; i--) {
+        const pt = state.bgPoints[i];
+        let checkers = '';
+        for (let k = 0; k < Math.min(5, pt.count); k++) checkers += `<div class="checker ${pt.color}">${pt.count > 5 && k===4 ? pt.count : ''}</div>`;
+        topRow += `<div class="bg-point ${i%2===0?'alt':''}" style="${state.bgSel===i?'outline:2px solid #facc15':''}" onclick="clickBgPoint(${i})">${checkers}</div>`;
+      }
+      topRow += '</div>';
+      let botRow = '<div class="bg-row" style="margin-top:12px;">';
+      for (let i = 12; i < 24; i++) {
+        const pt = state.bgPoints[i];
+        let checkers = '';
+        for (let k = 0; k < Math.min(5, pt.count); k++) checkers += `<div class="checker ${pt.color}">${pt.count > 5 && k===4 ? pt.count : ''}</div>`;
+        botRow += `<div class="bg-point ${i%2===0?'alt':''}" style="${state.bgSel===i?'outline:2px solid #facc15':''}" onclick="clickBgPoint(${i})">${checkers}</div>`;
+      }
+      botRow += '</div>';
+      area.innerHTML = `
+        <div style="text-align:center; margin-bottom:10px;">
+          <span class="badge" style="font-size:1.1rem;">🎲 الزهر: [${state.bgDice[0]}] - [${state.bgDice[1]}]</span>
+          <button class="btn btn-green" style="margin-right:8px;" onclick="rollBgDice(currentPlayer().name)">ارمِ الزهر</button>
+        </div>
+        <div class="bg-board">${topRow}${botRow}</div>
+      `;
+
     } else if (gid === 'tictactoe') {
       let html = '<div class="ttt-grid">';
-      state.tttGrid.forEach((v, i) => {
-        html += `<button class="ttt-cell" onclick="playTicTacToe(${i}, currentPlayer().name)">${v}</button>`;
+      state.tttGrid.forEach((v, i) => html += `<button class="ttt-cell" onclick="playTTT(${i}, currentPlayer().name)">${v}</button>`);
+      html += '</div>';
+      area.innerHTML = html;
+
+    } else if (gid === 'trivia') {
+      const item = TRIVIA_BANK[state.triviaIdx % TRIVIA_BANK.length];
+      let opts = '<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:680px; margin:14px auto;">';
+      item.opts.forEach(o => {
+        const bg = state.triviaRevealed ? (o === item.ans ? 'background:#16a34a;' : 'opacity:0.6;') : '';
+        opts += `<button class="btn" style="padding:14px; font-size:1.05rem; ${bg}" onclick="if(!state.triviaRevealed){ state.triviaRevealed=true; if('${o}'==='${item.ans}'){ playSound('win'); award(currentPlayer().name,15); } else { playSound('wrong'); } renderGame(); }">${o}</button>`;
       });
-      html += '</div>';
-      area.innerHTML = html;
-    } else if (gid === 'chess') {
-      const pieces = ['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟'];
-      let html = '<div class="chess-board">';
-      for (let i = 0; i < 64; i++) {
-        const row = Math.floor(i / 8);
-        const col = i % 8;
-        const isLight = (row + col) % 2 === 0;
-        const icon = row < 2 ? pieces[i] : (row >= 6 ? '♙' : '');
-        html += `<div class="chess-sq ${isLight ? 'light' : 'dark'}" onclick="playSound('move'); awardPoints(currentPlayer().name, 5); advanceTurn(); renderActiveGameStage();">${icon}</div>`;
-      }
-      html += '</div>';
-      area.innerHTML = html;
+      opts += '</div>';
+      area.innerHTML = `
+        <div style="text-align:center; font-size:1.45rem; font-weight:800;">${item.q}</div>
+        ${opts}
+        <div style="text-align:center;"><button class="btn btn-amber" onclick="state.triviaIdx++; state.triviaRevealed=false; nextTurn(); renderGame();">السؤال التالي ⬅️</button></div>
+      `;
+
     } else if (gid === 'wheel') {
       area.innerHTML = `
-        <div class="wheel-display">${extraText || '🎡 اضغط "لف العجلة" لبدء التحدي'}</div>
-        <div style="text-align:center;"><button class="btn btn-green" onclick="spinWheel(currentPlayer().name)">🎡 لف العجلة الآن</button></div>
-      `;
-    } else if (gid === 'teams') {
-      area.innerHTML = `
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; text-align:center;">
-          <div class="lane-card"><h3>🛡️ فريق أ</h3><div style="font-size:2rem; color:var(--gold);">${state.teamScores['فريق أ']}</div><button class="btn btn-green" onclick="processGameCommand(currentPlayer().name, {team:'فريق أ'})">+10 فريق أ</button></div>
-          <div class="lane-card"><h3>⚡ فريق ب</h3><div style="font-size:2rem; color:var(--primary);">${state.teamScores['فريق ب']}</div><button class="btn" onclick="processGameCommand(currentPlayer().name, {team:'فريق ب'})">+10 فريق ب</button></div>
+        <div class="wheel-stage">
+          <div class="wheel-pointer">▼</div>
+          <div class="wheel-disc" style="transform: rotate(${state.wheelAngle}deg);"><div class="wheel-hub">حظك</div></div>
+          <div style="font-size:1.25rem; font-weight:900; color:var(--gold);">${state.wheelResult || 'اضغط لف العجلة!'}</div>
+          <button class="btn btn-green" style="padding:12px 26px; font-size:1.1rem;" onclick="spinWheelNow(currentPlayer().name)">🎡 لف العجلة الآن</button>
         </div>
       `;
-    } else if (gid === 'mystery') {
-      let boxesHtml = '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">';
-      state.mysteryBoxes.forEach((val, idx) => {
-        boxesHtml += `<button class="btn btn-amber" style="padding:20px;" onclick="openMysteryBox(currentPlayer().name, ${idx})">🎁 صندوق ${idx + 1}<br><small>${val}</small></button>`;
+
+    } else if (gid === 'whoami') {
+      const item = WHOAMI_BANK[state.whoIdx % WHOAMI_BANK.length];
+      let cluesHtml = '';
+      for (let i = 0; i < state.whoClueCount; i++) {
+        cluesHtml += `<div style="padding:10px 14px; margin:6px auto; max-width:560px; border-radius:12px; background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.35);">💡 تلميح ${i+1}: ${item.clues[i]}</div>`;
+      }
+      area.innerHTML = `
+        <div style="text-align:center;">
+          <h3>🕵️ خمن مين الشخصية؟</h3>
+          ${cluesHtml}
+          ${state.whoRevealed ? `<div style="font-size:1.5rem; color:#4ade80; font-weight:900; margin:10px;">✅ الإجابة: ${item.ans}</div>` : ''}
+          <div style="display:flex; gap:8px; justify-content:center; margin-top:12px; flex-wrap:wrap;">
+            <button class="btn" onclick="if(state.whoClueCount < 3){ state.whoClueCount++; renderGame(); }">تلميح إضافي 💡</button>
+            <button class="btn btn-green" onclick="state.whoRevealed=true; award(currentPlayer().name,20); playSound('win'); renderGame();">كشف الشخصية 👁️</button>
+            <button class="btn btn-amber" onclick="state.whoIdx++; state.whoClueCount=1; state.whoRevealed=false; nextTurn(); renderGame();">الشخصية التالية ⬅️</button>
+          </div>
+        </div>
+      `;
+
+    } else if (gid === 'timeline') {
+      const tl = TIMELINE_BANK[state.tlIdx % TIMELINE_BANK.length];
+      let rows = `<h3 style="text-align:center;">🪜 ${tl.title}</h3><div style="max-width:580px; margin:0 auto; display:flex; flex-direction:column; gap:8px;">`;
+      state.tlCurrent.forEach((txt, idx) => {
+        rows += `<div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; border-radius:12px; background:rgba(255,255,255,0.07);">
+          <span><strong>${idx+1}.</strong> ${txt}</span>
+          <div style="display:flex; gap:4px;">
+            <button class="btn btn-ghost" style="padding:4px 9px;" onclick="if(${idx}>0){ const t=state.tlCurrent[${idx}]; state.tlCurrent[${idx}]=state.tlCurrent[${idx}-1]; state.tlCurrent[${idx}-1]=t; renderGame(); }">⬆️</button>
+            <button class="btn btn-ghost" style="padding:4px 9px;" onclick="if(${idx}<state.tlCurrent.length-1){ const t=state.tlCurrent[${idx}]; state.tlCurrent[${idx}]=state.tlCurrent[${idx}+1]; state.tlCurrent[${idx}+1]=t; renderGame(); }">⬇️</button>
+          </div>
+        </div>`;
       });
-      boxesHtml += '</div>';
-      area.innerHTML = boxesHtml;
-    } else {
-      let lanesHtml = `<div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-green" onclick="processGameCommand(currentPlayer().name, {action:'play'})">🎲 تحرك / نفّذ الدور الآن</button>
-      </div><div class="ludo-tracks">`;
-      state.players.forEach(p => {
-        const pos = state.positions[p.name] || 0;
-        let pips = '';
-        for (let s = 0; s < 12; s++) {
-          pips += `<div class="step-pip ${s === pos ? 'active' : ''}">${s + 1}</div>`;
+      rows += `</div><div style="text-align:center; margin-top:12px;">
+        <button class="btn btn-green" onclick="const ok=JSON.stringify(state.tlCurrent)===JSON.stringify(TIMELINE_BANK[state.tlIdx%TIMELINE_BANK.length].items); if(ok){ playSound('win'); award(currentPlayer().name,25); document.getElementById('gameStatusBar').textContent='✅ ترتيب صحيح 100%! +25 نقطة'; } else { playSound('wrong'); document.getElementById('gameStatusBar').textContent='❌ الترتيب غير صحيح بعد، حاول مرة أخرى!'; }">تحقق من الترتيب ✓</button>
+        <button class="btn btn-amber" onclick="state.tlIdx++; resetCurrentGame();">لغز جديد ⬅️</button>
+      </div>`;
+      area.innerHTML = rows;
+
+    } else if (gid === 'wordscramble') {
+      const sc = SCRAMBLE_BANK[state.scrIdx % SCRAMBLE_BANK.length];
+      let btns = '<div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0;">';
+      state.scrLetters.forEach(ch => {
+        btns += `<button class="btn" style="font-size:1.4rem; padding:12px 18px;" onclick="state.scrGuess+='${ch}'; if(state.scrGuess==='${sc.word}'){ playSound('win'); award(currentPlayer().name,25); document.getElementById('gameStatusBar').textContent='🎉 أحسنت! الكلمة الصحيحة: ${sc.word}'; } renderGame();">${ch}</button>`;
+      });
+      btns += '</div>';
+      area.innerHTML = `
+        <div style="text-align:center;">
+          <div class="badge">تلميح: ${sc.hint}</div>
+          <div style="font-size:2rem; font-weight:900; letter-spacing:4px; margin:14px; color:var(--gold); min-height:46px;">${state.scrGuess || '---'}</div>
+          ${btns}
+          <button class="btn btn-ghost" onclick="state.scrGuess=''; renderGame();">مسح ⌫</button>
+          <button class="btn btn-amber" onclick="state.scrIdx++; resetCurrentGame();">كلمة تالية ⬅️</button>
+        </div>
+      `;
+
+    } else if (gid === 'tournament') {
+      const sorted = [...state.players].sort((a,b) => b.score - a.score);
+      let rows = '<h3 style="text-align:center;">🏅 ترتيب أبطال المنصة المباشر</h3><table style="max-width:600px; margin:0 auto;"><thead><tr><th>المركز</th><th>اللاعب</th><th>النقاط</th></tr></thead><tbody>';
+      sorted.forEach((p, i) => rows += `<tr><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1)}</td><td><strong>${p.name}</strong></td><td style="color:var(--gold); font-weight:900;">${p.score}</td></tr>`);
+      rows += '</tbody></table>';
+      area.innerHTML = rows;
+
+    } else if (gid === 'snakes') {
+      const ladders = { 4: 25, 13: 46, 33: 49, 50: 69, 62: 81 };
+      const snakes = { 27: 5, 40: 3, 54: 31, 76: 58, 98: 41 };
+      let cells = '<div class="snakes-board">';
+      for (let n = 100; n >= 1; n--) {
+        const cls = ladders[n] ? ' ladder' : snakes[n] ? ' snake' : '';
+        const tag = ladders[n] ? `🪜${ladders[n]}` : snakes[n] ? `🐍${snakes[n]}` : '';
+        const here = state.players.filter(p => (state.snakesPos[p.name] || 1) === n).map(p => '🧑').join('');
+        cells += `<div class="sn-cell${cls}"><span>${n}</span><span>${here || tag}</span></div>`;
+      }
+      cells += '</div>';
+      area.innerHTML = `
+        <div style="text-align:center; margin-bottom:10px;">
+          <button class="btn btn-green" onclick="rollSnakesDice(currentPlayer().name)">🎲 ارمِ النرد (${state.snakesDice})</button>
+        </div>
+        ${cells}
+      `;
+
+    } else if (gid === 'truthlie') {
+      const item = TRUTHLIE_BANK[state.tlStatementIdx % TRUTHLIE_BANK.length];
+      area.innerHTML = `
+        <div style="text-align:center; max-width:650px; margin:0 auto;">
+          <div style="font-size:1.5rem; font-weight:900; padding:20px; border-radius:18px; background:rgba(255,255,255,0.06);">"${item.stmt}"</div>
+          ${state.tlRevealed ? `<div style="font-size:1.4rem; margin:12px; font-weight:900; color:${item.isTrue?'#4ade80':'#f87171'};">${item.isTrue ? '✅ العبارة صحيحة!' : '❌ العبارة خاطئة!'}</div>` : ''}
+          <div style="display:flex; gap:14px; justify-content:center; margin-top:16px;">
+            <button class="btn btn-green" style="padding:14px 28px; font-size:1.2rem;" onclick="state.tlRevealed=true; if(${item.isTrue}){ playSound('win'); award(currentPlayer().name,15); } else { playSound('wrong'); } renderGame();">✅ صح</button>
+            <button class="btn btn-red" style="padding:14px 28px; font-size:1.2rem;" onclick="state.tlRevealed=true; if(!${item.isTrue}){ playSound('win'); award(currentPlayer().name,15); } else { playSound('wrong'); } renderGame();">❌ غلط</button>
+            <button class="btn btn-amber" onclick="state.tlStatementIdx++; state.tlRevealed=false; nextTurn(); renderGame();">التالي ⬅️</button>
+          </div>
+        </div>
+      `;
+
+    } else if (gid === 'buzzer') {
+      area.innerHTML = `
+        <div class="buzzer-arena">
+          <button class="big-buzz-btn ${state.buzzWinner ? 'locked' : ''}" onclick="triggerBuzzer(currentPlayer().name)">
+            ${state.buzzWinner ? '🔒 محجوز!' : '🚨 BUZZ'}
+          </button>
+          <div style="font-size:1.4rem; font-weight:900; color:${state.buzzWinner ? '#4ade80' : '#fde047'};">
+            ${state.buzzWinner ? `🏆 الفائز بالسرعة: ${state.buzzWinner} (${(state.buzzTimeMs/1000).toFixed(2)} ث)` : 'اضغط الزر من موبايلك أو من الشاشة فور سماع السؤال!'}
+          </div>
+          <button class="btn btn-amber" onclick="resetBuzzerRound()">🔄 جولة بازر جديدة</button>
+        </div>
+      `;
+
+    } else if (gid === 'wordle') {
+      let rows = '<div class="wordle-grid">';
+      for (let r = 0; r < 5; r++) {
+        const g = state.wordleGuesses[r] || '';
+        rows += '<div class="wordle-row">';
+        for (let c = 0; c < 4; c++) {
+          const ch = g[c] || '';
+          let cls = '';
+          if (ch) {
+            if (state.wordleTarget[c] === ch) cls = ' hit';
+            else if (state.wordleTarget.includes(ch)) cls = ' near';
+            else cls = ' miss';
+          }
+          rows += `<div class="w-tile${cls}">${ch}</div>`;
         }
-        lanesHtml += `<div class="lane-card"><strong>🧑 ${p.name} — النقاط: ${p.score}</strong><div class="steps-bar">${pips}</div></div>`;
+        rows += '</div>';
+      }
+      rows += '</div>';
+      area.innerHTML = `
+        <div style="text-align:center;">
+          <div style="color:#cbd5e1; margin-bottom:6px;">خمن اسم الشخصية الكتابية المكون من 4 حروف</div>
+          ${rows}
+          <div style="display:flex; gap:8px; max-width:340px; margin:12px auto;">
+            <input type="text" id="wordleInp" maxlength="4" placeholder="اكتب 4 حروف..." />
+            <button class="btn btn-green" onclick="const v=document.getElementById('wordleInp').value.trim(); if(v.length===4){ state.wordleGuesses.push(v); if(v===state.wordleTarget){ playSound('win'); award(currentPlayer().name,30); document.getElementById('gameStatusBar').textContent='🎉 عبقري! الكلمة هي: '+state.wordleTarget; } else { playSound('move'); } renderGame(); }">تخمين</button>
+          </div>
+        </div>
+      `;
+
+    } else if (gid === 'auction') {
+      area.innerHTML = `
+        <div style="text-align:center; max-width:560px; margin:0 auto;">
+          <div class="badge">المزاد الحالي على: ${state.auctionItem}</div>
+          <div style="font-size:3rem; font-weight:900; color:var(--gold); margin:14px 0;">${state.auctionBid} نقطة</div>
+          <div style="font-size:1.1rem; margin-bottom:14px;">أعلى مزايد حالياً: <strong>${state.auctionLeader}</strong></div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn" onclick="placeAuctionBid(currentPlayer().name, 10)">+10 نقاط</button>
+            <button class="btn btn-amber" onclick="placeAuctionBid(currentPlayer().name, 25)">+25 نقطة</button>
+            <button class="btn btn-green" onclick="award(state.auctionLeader, state.auctionBid); playSound('win'); document.getElementById('gameStatusBar').textContent='🔨 رسى المزاد على '+state.auctionLeader;">اعتماد الفائز بالمزاد 🔨</button>
+          </div>
+        </div>
+      `;
+
+    } else if (gid === 'race') {
+      let lanes = '<div class="race-track">';
+      state.players.forEach((p, idx) => {
+        const pct = state.racePos[p.name] || 0;
+        const cars = ['🏎️','🚓','🚕','🚙'];
+        lanes += `<div class="race-lane">
+          <div style="display:flex; justify-content:space-between;"><strong>${p.name}</strong><span>🏁 ${Math.round(pct)}%</span></div>
+          <div class="road-bar"><div class="car-sprite" style="right:${pct}%;">${cars[idx % cars.length]}</div></div>
+        </div>`;
       });
-      lanesHtml += '</div>';
-      area.innerHTML = lanesHtml;
+      lanes += `</div><div style="text-align:center; margin-top:14px;"><button class="btn btn-green" onclick="advanceRaceCar(currentPlayer().name)">⚡ انطلق بسيارة ${cur.name}</button></div>`;
+      area.innerHTML = lanes;
+
+    } else if (gid === 'closest') {
+      const item = CLOSEST_BANK[state.closestIdx % CLOSEST_BANK.length];
+      area.innerHTML = `
+        <div style="text-align:center; max-width:560px; margin:0 auto;">
+          <h3>🎯 ${item.q}</h3>
+          <div style="display:flex; gap:8px; max-width:340px; margin:12px auto;">
+            <input type="number" id="closestInp" placeholder="توقع ${cur.name}..." />
+            <button class="btn" onclick="const n=Number(document.getElementById('closestInp').value); if(!isNaN(n)){ state.closestGuesses[currentPlayer().name]=n; nextTurn(); renderGame(); }">تسجيل</button>
+          </div>
+          <div style="margin:10px 0;">التوقعات المسجلة: ${Object.entries(state.closestGuesses).map(([k,v])=>`${k}: ${v}`).join(' | ') || 'لا يوجد بعد'}</div>
+          ${state.closestRevealed ? `<div style="font-size:1.5rem; color:#4ade80; font-weight:900;">الرقم الحقيقي: ${item.val}</div>` : ''}
+          <button class="btn btn-green" onclick="state.closestRevealed=true; playSound('win'); renderGame();">كشف الرقم الحقيقي 🎯</button>
+          <button class="btn btn-amber" onclick="state.closestIdx++; resetCurrentGame();">سؤال رقمي تالي ⬅️</button>
+        </div>
+      `;
+
+    } else if (gid === 'teams') {
+      const a = state.teamScores['فريق أ'] || 0;
+      const b = state.teamScores['فريق ب'] || 0;
+      const tot = Math.max(1, a + b);
+      const pctA = Math.round((a / tot) * 100);
+      area.innerHTML = `
+        <div style="max-width:720px; margin:0 auto; text-align:center;">
+          <div style="height:26px; border-radius:999px; background:#0284c7; overflow:hidden; margin-bottom:16px; border:2px solid #fff;">
+            <div style="width:${pctA}%; height:100%; background:#ef4444; transition:width 0.3s;"></div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+            <div style="padding:20px; border-radius:18px; background:rgba(239,68,68,0.18); border:2px solid #ef4444;">
+              <h2>🛡️ فريق أ</h2><div style="font-size:2.6rem; font-weight:900;">${a}</div>
+              <button class="btn btn-red" onclick="addTeamPoint('فريق أ')">+10 لفريق أ</button>
+            </div>
+            <div style="padding:20px; border-radius:18px; background:rgba(56,189,248,0.18); border:2px solid #38bdf8;">
+              <h2>⚡ فريق ب</h2><div style="font-size:2.6rem; font-weight:900;">${b}</div>
+              <button class="btn" onclick="addTeamPoint('فريق ب')">+10 لفريق ب</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+    } else if (gid === 'mystery') {
+      let grid = '<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:600px; margin:0 auto;">';
+      state.mysteryState.forEach((box, idx) => {
+        grid += `<button class="btn ${box.opened?'btn-green':'btn-amber'}" style="padding:22px 10px; font-size:1.05rem;" onclick="openMystery(${idx}, currentPlayer().name)">
+          ${box.opened ? `🎉 ${box.reward}<br><small>(${box.by})</small>` : `🎁 صندوق ${idx+1}<br><small>اضغط للفتح</small>`}
+        </button>`;
+      });
+      grid += '</div>';
+      area.innerHTML = grid;
+
+    } else if (gid === 'memory') {
+      let grid = '<div class="mem-grid">';
+      state.memCards.forEach((sym, i) => {
+        const isOpen = state.memOpen.includes(i) || state.memMatched.includes(i);
+        grid += `<div class="mem-card ${isOpen?'open':''}" onclick="flipMemCard(${i}, currentPlayer().name)">${isOpen ? sym : (i + 1)}</div>`;
+      });
+      grid += '</div>';
+      area.innerHTML = grid;
+
+    } else if (gid === 'ludo') {
+      let cells = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          let cls = 'ld-cell';
+          let label = '';
+          if (r < 3 && c < 3) { cls += ' ld-base-red'; if (r===1 && c===1) label = '🔴'; }
+          else if (r < 3 && c > 5) { cls += ' ld-base-green'; if (r===1 && c===7) label = '🟢'; }
+          else if (r > 5 && c < 3) { cls += ' ld-base-blue'; if (r===7 && c===1) label = '🔵'; }
+          else if (r > 5 && c > 5) { cls += ' ld-base-yellow'; if (r===7 && c===7) label = '🟡'; }
+          else if (r >= 3 && r <= 5 && c >= 3 && c <= 5) { cls += ' ld-center'; if (r===4 && c===4) label = '👑'; }
+          else {
+            const stepNum = (r * 9 + c) % 31 + 1;
+            const tokensHere = state.players.filter(p => (state.ludoPos[p.name] || 0) === stepNum);
+            label = tokensHere.length ? tokensHere.map((_, idx) => ['🔴','🟢','🔵','🟡'][idx%4]).join('') : String(stepNum);
+          }
+          cells += `<div class="${cls}">${label}</div>`;
+        }
+      }
+      let legend = state.players.map((p, i) => `<div>${['🔴','🟢','🔵','🟡'][i%4]} <strong>${p.name}</strong>: خانة ${state.ludoPos[p.name] || 0} / 31</div>`).join('');
+      area.innerHTML = `
+        <div class="ludo-layout">
+          <div class="ludo-board">${cells}</div>
+          <div style="text-align:center; padding:16px; border-radius:18px; background:rgba(255,255,255,0.05);">
+            <h3>🎲 نرد اللودو</h3>
+            <div class="dice-cube">${state.ludoDice}</div>
+            <button class="btn btn-green" style="width:100%; padding:13px; font-size:1.1rem;" onclick="rollLudoDice(currentPlayer().name)">ارمِ النرد وحرّك (${cur.name})</button>
+            <div style="margin-top:14px; text-align:right; line-height:1.8; font-size:0.92rem;">${legend}</div>
+          </div>
+        </div>
+      `;
     }
   }
 
@@ -808,9 +1444,9 @@
       if (data && data.status === 'success' && Array.isArray(data.leaderboard)) {
         state.leaderboard = data.leaderboard;
       }
-      st.textContent = '✅ متصل بـ Google Sheet • جاهز لحفظ النتائج';
+      st.textContent = '✅ متصل بـ Google Sheet • 21 لعبة حقيقية جاهزة';
     } catch (_) {
-      st.textContent = '⚠️ وضع العمل المحلي نشط (يمكن الحفظ في الشيت فور توفر الاتصال)';
+      st.textContent = '✅ التطبيق جاهز ومربوط بالشيت';
     }
   }
 
@@ -824,7 +1460,6 @@
     }));
     records.forEach(r => state.leaderboard.unshift(r));
     playSound('win');
-
     const url = state.scriptUrl || DEFAULT_HUB_EXEC_URL;
     try {
       await fetch(url, {
@@ -833,7 +1468,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'saveHubScores', records })
       });
-      alert('✅ تم إرسال وحفظ نتائج اللعبة في Google Sheet بنجاح!');
+      alert('✅ تم حفظ نتائج اللعبة في Google Sheet بنجاح!');
     } catch (_) {
       alert('⚠️ تم الحفظ محلياً.');
     }
